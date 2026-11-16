@@ -1,5 +1,6 @@
 ---
 import { withBase } from '../lib/paths.mjs';
+import '../styles/fonts.css';
 import '../styles/global.css';
 import '../styles/machines.css';
 import '../styles/motion.css';
@@ -14,6 +15,89 @@ import ClientActions from '../components/ClientActions.astro';
 import MotionToggle from '../components/MotionToggle.astro';
 import { Spotlight } from '../components/ui/spotlight';
 import { site } from '../lib/site';
-const {title=`${site.author} — ${site.name}`,description=site.description}=Astro.props;
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  article?: { publishedAt?: string; updatedAt?: string };
+  noindex?: boolean;
+}
+const {
+  title = `${site.author} — ${site.name}`,
+  description = site.description,
+  image,
+  article,
+  noindex = false,
+} = Astro.props;
+const isHome = Astro.url.pathname === withBase('/');
+const canonical = new URL(Astro.url.pathname, Astro.site!);
+const socialImage = image ? new URL(image, Astro.site!).href : undefined;
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': article ? 'TechArticle' : 'WebSite',
+  name: title,
+  ...(article ? { headline: title, author: { '@type': 'Person', name: site.author } } : {}),
+  description,
+  url: canonical.href,
+  inLanguage: 'es',
+  ...(socialImage ? { image: socialImage } : {}),
+  ...(article?.publishedAt ? { datePublished: article.publishedAt } : {}),
+  ...(article?.updatedAt ? { dateModified: article.updatedAt } : {}),
+};
 ---
-<!doctype html><html lang="es"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="description" content={description}/><meta name="author" content={site.author}/><link rel="preload" href={withBase('/fonts/MapleMono-Variable.woff2')} as="font" type="font/woff2" crossorigin/><link rel="preload" href={withBase('/fonts/WindSong-Regular.ttf')} as="font" type="font/ttf" crossorigin/><title>{title}</title></head><body><CodeRain subtle={Astro.url.pathname.startsWith(withBase('/writeups/'))}/>{Astro.url.pathname === withBase('/') && <div class="ambient-light" aria-hidden="true"><Spotlight className="spotlight" fill="#b4b9d6"/></div>}<header class="header shell"><a href={withBase('/')} class="brand">bitácora<span class="brand-owner">{site.author}</span></a><nav aria-label="Principal"><a href={withBase('/#archivo')}>Write-ups</a><a href={withBase('/acerca/')}>Acerca</a></nav></header><main><slot/></main><footer class="shell"><span>{site.author} · Bitácora · 2026</span><span>Siempre aprendiendo.</span><MotionToggle/></footer><ClientActions/><PageMotion/></body></html>
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="author" content={site.author} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:type" content={article ? 'article' : 'website'} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content={socialImage ? 'summary_large_image' : 'summary'} />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    {socialImage && <>
+      <meta property="og:image" content={socialImage} />
+      <meta property="og:image:alt" content={title} />
+      <meta name="twitter:image" content={socialImage} />
+    </>}
+    {article?.publishedAt && <meta property="article:published_time" content={article.publishedAt} />}
+    {article?.updatedAt && <meta property="article:modified_time" content={article.updatedAt} />}
+    {!noindex && <script is:inline type="application/ld+json" set:html={JSON.stringify(structuredData).replace(/</g, '\\u003c')} />}
+    <link rel="preload" href={withBase('/fonts/MapleMono-Variable.woff2')} as="font" type="font/woff2" crossorigin />
+    {isHome && <link rel="preload" href={withBase('/fonts/WindSong-Regular.ttf')} as="font" type="font/ttf" crossorigin />}
+    <title>{title}</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#principal">Saltar al contenido</a>
+    <CodeRain />
+    {isHome && (
+      <div class="ambient-light" aria-hidden="true">
+        <Spotlight className="spotlight" fill="#b4b9d6" />
+      </div>
+    )}
+    <header class="header shell">
+      <a href={withBase('/')} class="brand">bitácora<span class="brand-owner">{site.author}</span></a>
+      <nav aria-label="Principal">
+        <a href={withBase('/#archivo')}>Write-ups</a>
+        <a href={withBase('/acerca/')}>Acerca</a>
+      </nav>
+    </header>
+    <main id="principal" tabindex="-1"><slot /></main>
+    <footer class="shell">
+      <span>{site.author} · Bitácora · {new Date().getUTCFullYear()}</span>
+      <span>Siempre aprendiendo.</span>
+      <MotionToggle />
+    </footer>
+    <ClientActions />
+    <PageMotion />
+  </body>
+</html>

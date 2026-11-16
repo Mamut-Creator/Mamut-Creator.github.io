@@ -2,11 +2,67 @@
 import { withBase } from '../../lib/paths.mjs';
 import Layout from '../../layouts/Layout.astro';
 import { posts } from '../../lib/posts';
+import type { Post } from '../../lib/posts';
 import { site } from '../../lib/site';
 import ImageViewer from '../../components/ImageViewer.astro';
 import ReadingProgress from '../../components/ReadingProgress.astro';
 import ArticleIndex from '../../components/ArticleIndex.astro';
-export function getStaticPaths(){return posts.map(post=>({params:{slug:post.frontmatter.slug},props:{post}}))}
-const {post}=Astro.props;const {Content,frontmatter:m,getHeadings}=post;const headings=getHeadings();
+
+interface Props { post: Post }
+
+export function getStaticPaths() {
+  return posts.map(post => ({
+    params: { slug: post.frontmatter.slug },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content, frontmatter: machine, getHeadings } = post;
+const headings = getHeadings();
+const emblem = post.icon || post.cover;
 ---
-<Layout title={m.title+' — Bitácora'} description={m.summary}><article class="article shell"><a class="back" href={withBase('/#archivo')}>← Volver al archivo</a><div class="article-heading"><p class="eyebrow">{m.platform} / {m.os} / <span data-difficulty={m.difficulty}>{m.difficulty}</span></p><div class="machine-title">{(post.icon || post.cover) && <a href={m.machineUrl || '#contenido'} aria-label={m.machineUrl ? 'Abrir máquina en '+m.platform : 'Leer '+m.title} target={m.machineUrl ? '_blank' : undefined} rel={m.machineUrl ? 'noopener noreferrer' : undefined}><img src={post.icon || post.cover} alt={'Logo de '+m.title} width="100" height="100" /></a>}<h1>{m.title}</h1></div>{m.machineUrl && <a class="platform-link" href={m.machineUrl} target="_blank" rel="noopener noreferrer">Abrir en {m.platform} ↗</a>}<p class="lead">{m.summary}</p><p class="article-author">Por {site.author}</p>{m.demo && <span class="example">Entrada de ejemplo · contenido ilustrativo</span>}</div><div class="reading-layout"><ArticleIndex headings={headings}/><div class="prose" id="contenido"><Content/></div></div></article><ImageViewer/><ReadingProgress/></Layout>
+
+<Layout title={`${machine.title} — Bitácora`} description={machine.summary} image={post.cover || post.icon} article={machine} noindex={machine.draft}>
+  <article class="article shell">
+    <a class="back" href={withBase('/#archivo')}>← Volver al archivo</a>
+    <div class="article-heading">
+      <p class="eyebrow">
+        {machine.platform} / {machine.os} / <span data-difficulty={machine.difficulty}>{machine.difficulty}</span>
+      </p>
+      <div class="machine-title">
+        {emblem && (
+          <a
+            href={machine.machineUrl || '#contenido'}
+            aria-label={machine.machineUrl ? `Abrir máquina en ${machine.platform}` : `Leer ${machine.title}`}
+            target={machine.machineUrl ? '_blank' : undefined}
+            rel={machine.machineUrl ? 'noopener noreferrer' : undefined}
+          >
+            <img src={emblem} alt={`Logo de ${machine.title}`} width="100" height="100" />
+          </a>
+        )}
+        <h1>{machine.title}</h1>
+      </div>
+      {machine.machineUrl && (
+        <a class="platform-link" href={machine.machineUrl} target="_blank" rel="noopener noreferrer">
+          Abrir en {machine.platform} ↗
+        </a>
+      )}
+      <p class="lead">{machine.summary}</p>
+      <p class="article-author">Por {site.author}</p>
+      {(machine.publishedAt || machine.updatedAt) && <p class="article-dates">
+        {machine.publishedAt && <>Publicado: <time datetime={machine.publishedAt}>{machine.publishedAt}</time></>}
+        {machine.publishedAt && machine.updatedAt && ' · '}
+        {machine.updatedAt && <>Actualizado: <time datetime={machine.updatedAt}>{machine.updatedAt}</time></>}
+      </p>}
+      {machine.demo && <span class="example">Entrada de ejemplo · contenido ilustrativo</span>}
+      {machine.draft && <span class="example">Borrador · vista previa de desarrollo</span>}
+    </div>
+    <div class="reading-layout">
+      <ArticleIndex headings={headings} />
+      <div class="prose" id="contenido"><Content /></div>
+    </div>
+  </article>
+  <ImageViewer />
+  <ReadingProgress />
+</Layout>

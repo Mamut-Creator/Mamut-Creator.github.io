@@ -6,8 +6,12 @@ os: Linux
 difficulty: Fácil
 tags: [Web]
 summary: Una frase que describa el aprendizaje principal.
-status: resuelta
+draft: true
+status: en-progreso
 demo: false
+# Al terminar, cambia draft a false. Añade fechas reales cuando las conozcas:
+# publishedAt: YYYY-MM-DD
+# updatedAt: YYYY-MM-DD
 # Guarda la portada en images/ y descomenta:
 # cover: images/cover.png
 # icon: images/logo.png

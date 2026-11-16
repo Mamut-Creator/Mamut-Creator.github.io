@@ -1,0 +1,106 @@
+---
+import { withBase } from '../lib/paths.mjs';
+import type { Post } from '../lib/posts';
+
+interface Props { posts: Post[] }
+const { posts } = Astro.props;
+const difficulties = ['Todas', 'Fácil', 'Media', 'Difícil'];
+---
+
+<section class="archive shell" id="archivo" data-machine-archive>
+  <div class="archive-top">
+    <div>
+      <p class="eyebrow">EL ARCHIVO</p>
+      <h2>Write-ups</h2>
+    </div>
+    <label class="search" hidden={posts.length === 0}>
+      <span aria-hidden="true">⌕</span>
+      <input id="search" type="search" placeholder="Buscar una máquina…" aria-label="Buscar una máquina" aria-controls="machine-entries" />
+      <kbd>/</kbd>
+    </label>
+  </div>
+  <div class="filter-bar" hidden={posts.length === 0}>
+    <div role="group" aria-label="Dificultad">
+      {difficulties.map((difficulty, index) => (
+        <button type="button" class:list={{ selected: index === 0 }} data-filter={difficulty} aria-pressed={index === 0} aria-controls="machine-entries">
+          {difficulty}
+        </button>
+      ))}
+    </div>
+    {posts.some(post => post.frontmatter.demo) && <span class="example">Incluye entradas de ejemplo</span>}
+  </div>
+  <div class="entries" id="machine-entries">
+    {posts.map(({ frontmatter: machine, icon }) => (
+      <a class="entry" href={withBase(`/writeups/${machine.slug}/`)} data-difficulty={machine.difficulty} data-search={[machine.title, machine.platform, machine.os, ...machine.tags].join(' ')}>
+        <div class="entry-main">
+          <span class="entry-icon" aria-hidden="true">
+            {icon ? <img src={icon} alt="" loading="lazy" width="44" height="44" /> : <span>{machine.os === 'Linux' ? '◈' : '⊞'}</span>}
+          </span>
+          <div>
+            <h3>{machine.title}</h3>
+            <p>{machine.platform}<span> / </span>{machine.os}</p>
+          </div>
+        </div>
+        <span class="entry-summary">{machine.summary}</span>
+        <span class="level">{machine.difficulty}</span>
+        <span class="entry-arrow" aria-hidden="true">↗</span>
+      </a>
+    ))}
+  </div>
+  <p id="empty" hidden={posts.length > 0}>
+    {posts.length ? 'No hay máquinas que coincidan con tu búsqueda.' : 'Todavía no hay write-ups publicados. Las próximas máquinas aparecerán aquí.'}
+  </p>
+  <p class="archive-results" data-search-status role="status" aria-live="polite" aria-atomic="true"></p>
+  <p class="archive-note">Un espacio para entender el proceso, más allá de la solución.</p>
+</section>
+
+<script>
+  import { normalizeSearch } from '../lib/search.mjs';
+
+  document.querySelectorAll<HTMLElement>('[data-machine-archive]').forEach(archive => {
+    const input = archive.querySelector<HTMLInputElement>('input[type="search"]')!;
+    const rows = [...archive.querySelectorAll<HTMLElement>('.entry')];
+    const buttons = [...archive.querySelectorAll<HTMLButtonElement>('[data-filter]')];
+    const empty = archive.querySelector<HTMLElement>('#empty')!;
+    const status = archive.querySelector<HTMLElement>('[data-search-status]')!;
+    const searchableRows = rows.map(row => ({ row, text: normalizeSearch(row.dataset.search || '') }));
+    let difficulty = 'Todas';
+
+    function update() {
+      const query = normalizeSearch(input.value);
+      let visible = 0;
+      for (const { row, text } of searchableRows) {
+        row.hidden = !(difficulty === 'Todas' || row.dataset.difficulty === difficulty) || !text.includes(query);
+        if (!row.hidden) visible++;
+      }
+      empty.hidden = visible > 0;
+      status.textContent = query || difficulty !== 'Todas'
+        ? `${visible} ${visible === 1 ? 'máquina encontrada' : 'máquinas encontradas'}`
+        : '';
+    }
+
+    input.addEventListener('input', update);
+    buttons.forEach(button => button.addEventListener('click', () => {
+      difficulty = button.dataset.filter!;
+      buttons.forEach(candidate => {
+        candidate.classList.toggle('selected', candidate === button);
+        candidate.setAttribute('aria-pressed', String(candidate === button));
+      });
+      update();
+    }));
+    document.addEventListener('keydown', event => {
+      const target = event.target;
+      const editing = target instanceof HTMLElement &&
+        (target.isContentEditable || !!target.closest('input, textarea, select'));
+      if (event.key === '/' && !editing && !event.ctrlKey && !event.metaKey && !event.altKey && !input.hidden && rows.length) {
+        event.preventDefault();
+        input.focus();
+      }
+    });
+  });
+</script>
+
+<style>
+  .archive-results { font-size: var(--text-small); color: #a4a4b5; margin-top: 20px; }
+  .archive-results:empty { display: none; }
+</style>

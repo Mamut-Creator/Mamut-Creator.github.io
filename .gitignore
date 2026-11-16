@@ -4,3 +4,5 @@ dist/
 outputs/
 .env*
 .openai/
+playwright-report/
+test-results/

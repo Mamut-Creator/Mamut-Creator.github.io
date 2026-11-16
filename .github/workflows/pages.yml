@@ -43,6 +43,14 @@ jobs:
         run: npm run check:build
         env:
           BASE_PATH: ${{ steps.pages.outputs.base_path || '/' }}
+      - name: Install browser for interaction tests
+        run: npx playwright install --with-deps chromium
+      - name: Verify drafts and deployment subpath
+        run: npm run test:publication
+      - name: Test desktop and mobile interactions
+        run: npm run test:browser
+        env:
+          BASE_PATH: ${{ steps.pages.outputs.base_path || '/' }}
       - name: Upload Pages artifact
         if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v3

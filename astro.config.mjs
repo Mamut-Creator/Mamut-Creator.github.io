@@ -5,7 +5,7 @@ import terminalFrames from './src/plugins/terminal.mjs';
 import { unified } from '@astrojs/markdown-remark';
 import { lineHighlight } from './src/plugins/line-highlight.mjs';
 export default defineConfig({
-  site: process.env.SITE_URL || undefined,
+  site: process.env.SITE_URL || 'https://mamut-creator.github.io',
   base: process.env.BASE_PATH || '/',
   trailingSlash: 'always',
   devToolbar: { enabled: false },

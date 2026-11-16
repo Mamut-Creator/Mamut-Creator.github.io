@@ -14,8 +14,7 @@ if(button){
   window.dispatchEvent(new Event('bitacora:motionchange'));
  }
  button.addEventListener('click',()=>{choice=document.documentElement.dataset.motion==='on'?'off':'on';try{localStorage.setItem('bitacora-motion',choice)}catch{}sync()});
- if(preference.addEventListener)preference.addEventListener('change',()=>{if(!choice)sync()});
- else preference.addListener(()=>{if(!choice)sync()});
+ preference.addEventListener('change',()=>{if(!choice)sync()});
  sync();
 }
 </script>

@@ -1,5 +1,6 @@
 {
     "extends": "astro/tsconfigs/strict",
+    "exclude": ["node_modules", "dist", "outputs", "playwright-report", "test-results"],
     "compilerOptions": {
         "jsx": "react-jsx",
         "baseUrl": ".",

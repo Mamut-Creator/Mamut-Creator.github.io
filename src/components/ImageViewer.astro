@@ -5,8 +5,9 @@
   <p class="viewer-error" role="status" hidden>No se pudo cargar la imagen.</p>
 </dialog>
 <script>
-const dialog=document.querySelector<HTMLDialogElement>('.image-viewer');
-if(dialog){
+const candidate=document.querySelector<HTMLDialogElement>('.image-viewer');
+if(candidate){
+ const dialog=candidate;
  const images=[...document.querySelectorAll<HTMLImageElement>('.prose img')];
  const picture=dialog.querySelector<HTMLImageElement>('.viewer-image')!;
  const stage=dialog.querySelector<HTMLElement>('.viewer-stage')!;

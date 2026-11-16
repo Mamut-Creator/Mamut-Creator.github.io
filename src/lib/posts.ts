@@ -1,15 +1,39 @@
-type Machine = {title:string;slug:string;platform:string;os:string;difficulty:string;tags:string[];summary:string;cover?:string;icon?:string;machineUrl?:string;demo?:boolean;status?:string};
-type Post = {frontmatter:Machine;Content:any;getHeadings:()=>{depth:number;slug:string;text:string}[]};
-const modules = import.meta.glob<Post>('../content/writeups/*/index.md',{eager:true});
-const images = import.meta.glob<string>('../content/writeups/**/*.{png,jpg,jpeg,webp,avif,svg}',{eager:true,query:'?url',import:'default'});
-export const posts = Object.entries(modules).map(([path,post])=>{
-  const folder=path.slice(0,path.lastIndexOf('/'));
-  const cover = post.frontmatter.cover ? images[`${folder}/${post.frontmatter.cover.replace(/^\.\//,'')}`] : undefined;
-  if(post.frontmatter.cover && !cover) throw new Error(`Portada no encontrada: ${folder}/${post.frontmatter.cover}`);
-  const icon = post.frontmatter.icon ? images[`${folder}/${post.frontmatter.icon.replace(/^\.\//,'')}`] : undefined;
-  if(post.frontmatter.icon && !icon) throw new Error(`Icono no encontrado: ${folder}/${post.frontmatter.icon}`);
-  const machineUrl=post.frontmatter.machineUrl;
-  if(machineUrl && !/^https?:\/\//i.test(machineUrl)) throw new Error(`machineUrl debe ser un enlace http(s): ${path}`);
-  return {...post,cover,icon};
-});
-if(new Set(posts.map(p=>p.frontmatter.slug)).size!==posts.length)throw new Error('Cada máquina debe tener un slug único');
+import type { MarkdownInstance } from 'astro';
+import type { z } from 'zod';
+import { machineSchema, validateMachine, isPublished } from './content-schema.mjs';
+
+export type Machine = z.infer<typeof machineSchema>;
+
+const modules = import.meta.glob<MarkdownInstance<Machine>>(
+  '../content/writeups/*/index.md',
+  { eager: true },
+);
+const images = import.meta.glob<string>(
+  '../content/writeups/*/images/*.{png,jpg,jpeg,webp,avif,svg,gif}',
+  { eager: true, query: '?url', import: 'default' },
+);
+
+function resolveImage(folder: string, path: string | undefined) {
+  if (!path) return undefined;
+  const normalized = path.replace(/^\.\//, '');
+  if (!/^images\/[a-z0-9]+(?:-[a-z0-9]+)*\.(png|jpe?g|webp|avif|svg|gif)$/.test(normalized)) {
+    throw new Error(`Imagen fuera de images/ o nombre no válido: ${folder}/${path}`);
+  }
+  const image = images[`${folder}/${normalized}`];
+  if (!image) throw new Error(`Imagen no encontrada: ${folder}/${path}`);
+  return image;
+}
+
+export const posts = Object.entries(modules).map(([path, post]) => {
+  const folder = path.slice(0, path.lastIndexOf('/'));
+  const machine = validateMachine(post.frontmatter, folder.split('/').at(-1)!);
+  return {
+    ...post,
+    frontmatter: machine,
+    cover: resolveImage(folder, machine.cover),
+    icon: resolveImage(folder, machine.icon),
+  };
+}).filter(post => import.meta.env.DEV || isPublished(post.frontmatter))
+  .sort((a, b) => a.frontmatter.title.localeCompare(b.frontmatter.title, 'es'));
+
+export type Post = (typeof posts)[number];

@@ -1,18 +1,136 @@
 ---
 import { withBase } from '../lib/paths.mjs';
+import type { Post } from '../lib/posts';
+
+interface Props { posts: Post[] }
 const { posts } = Astro.props;
-const solved = posts.filter((p:any)=>p.frontmatter.status==='resuelta');
+const solved = posts.filter(post => post.frontmatter.status === 'resuelta');
 ---
-{solved.length > 0 && <section class="solved shell" aria-label="Máquinas resueltas" aria-roledescription="carrusel">
-  <div class="solved-heading"><div><p class="eyebrow">LA COLECCIÓN</p><h2>Máquinas resueltas</h2></div><div class="slider-controls"><button type="button" data-slide="prev" aria-label="Máquinas anteriores">←</button><button type="button" data-slide="next" aria-label="Máquinas siguientes">→</button></div></div>
-  <div class="machine-track" tabindex="0" aria-label="Desliza para ver todas las máquinas">
-    {solved.map(({frontmatter:m,icon}:any)=><article class="machine-card"><a class="machine-cover" href={withBase('/writeups/'+m.slug+'/')} aria-label={'Leer write-up de '+m.title}>{icon ? <img class="machine-emblem" src={icon} alt={'Logo de '+m.title} loading="lazy" width="140" height="140"/> : <span class="machine-emblem-fallback" aria-hidden="true">{m.os==='Linux'?'◈':'⊞'}</span>}<span class="cover-caption">Leer write-up ↗</span></a><div class="card-info"><a href={withBase('/writeups/'+m.slug+'/')}><h3>{m.title}</h3></a><span data-difficulty={m.difficulty}>{m.difficulty}</span><p>{m.platform} · {m.os}{m.demo && ' · Ejemplo'}</p>{m.machineUrl && <a class="platform-link" href={m.machineUrl} target="_blank" rel="noopener noreferrer">Ir a la máquina ↗</a>}</div></article>)}
-  </div><p class="slider-status" aria-live="polite"></p>
-</section>}
+
+{solved.length > 0 && (
+  <section class="solved shell" id="coleccion" aria-label="Máquinas resueltas" aria-roledescription="carrusel">
+    <div class="solved-heading">
+      <div><p class="eyebrow">LA COLECCIÓN</p><h2>Máquinas resueltas</h2></div>
+      <div class="slider-controls">
+        <button type="button" data-slide="prev" aria-label="Máquinas anteriores">←</button>
+        <button type="button" data-slide="next" aria-label="Máquinas siguientes">→</button>
+      </div>
+    </div>
+    <div class="machine-track" tabindex="0" aria-label="Desliza para ver todas las máquinas">
+      {solved.map(({ frontmatter: machine, icon }) => (
+        <article class="machine-card">
+          <a class="machine-cover" href={withBase(`/writeups/${machine.slug}/`)} aria-label={`Leer write-up de ${machine.title}`}>
+            <span class="machine-emblem-frame">
+              {icon
+                ? <img class="machine-emblem" src={icon} alt={`Logo de ${machine.title}`} loading="lazy" width="140" height="140" />
+                : <span class="machine-emblem-fallback" aria-hidden="true">{machine.os === 'Linux' ? '◈' : '⊞'}</span>}
+            </span>
+            <span class="cover-caption">Leer write-up ↗</span>
+          </a>
+          <div class="card-info">
+            <a href={withBase(`/writeups/${machine.slug}/`)}><h3>{machine.title}</h3></a>
+            <span data-difficulty={machine.difficulty}>{machine.difficulty}</span>
+            <p>{machine.platform} · {machine.os}{machine.demo && ' · Ejemplo'}</p>
+            {machine.machineUrl && (
+              <a class="platform-link" href={machine.machineUrl} target="_blank" rel="noopener noreferrer">Ir a la máquina ↗</a>
+            )}
+          </div>
+        </article>
+      ))}
+    </div>
+    <p class="slider-status" aria-live="polite"></p>
+  </section>
+)}
+
 <script>
-document.querySelectorAll<HTMLElement>('.solved').forEach(section=>{
- const track=section.querySelector<HTMLElement>('.machine-track')!;const prev=section.querySelector<HTMLButtonElement>('[data-slide="prev"]')!;const next=section.querySelector<HTMLButtonElement>('[data-slide="next"]')!;const cards=[...track.querySelectorAll<HTMLElement>('.machine-card')];
- const update=()=>{prev.disabled=track.scrollLeft<=2;next.disabled=track.scrollLeft+track.clientWidth>=track.scrollWidth-2;const index=Math.max(0,cards.findIndex(card=>card.offsetLeft+card.offsetWidth>track.scrollLeft+track.offsetLeft+5));section.querySelector('.slider-status')!.textContent=cards.length ? `${index+1} / ${cards.length} máquinas · Desliza para explorar` : 'Tu próxima máquina aparecerá aquí.'};
- function slide(direction:number){const width=cards[0]?.getBoundingClientRect().width||track.clientWidth;track.scrollBy({left:direction*(width+20),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})}prev.addEventListener('click',()=>slide(-1));next.addEventListener('click',()=>slide(1));track.addEventListener('scroll',update,{passive:true});track.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();slide(e.key==='ArrowRight'?1:-1)}});new ResizeObserver(update).observe(track);update();
-});
+  import { motionEnabled } from '../lib/motion-preference';
+
+  document.querySelectorAll<HTMLElement>('.solved').forEach(section => {
+    const track = section.querySelector<HTMLElement>('.machine-track')!;
+    const previous = section.querySelector<HTMLButtonElement>('[data-slide="prev"]')!;
+    const next = section.querySelector<HTMLButtonElement>('[data-slide="next"]')!;
+    const status = section.querySelector<HTMLElement>('.slider-status')!;
+    const cards = [...track.querySelectorAll<HTMLElement>('.machine-card')];
+
+    function update() {
+      previous.disabled = track.scrollLeft <= 2;
+      next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
+      const start = track.getBoundingClientRect().left;
+      const index = Math.max(0, cards.findIndex(card => card.getBoundingClientRect().right > start + 5));
+      const text = `${index + 1} / ${cards.length} máquinas · Desliza para explorar`;
+      if (status.textContent !== text) status.textContent = text;
+    }
+
+    function slide(direction: number) {
+      const width = cards[0]?.getBoundingClientRect().width || track.clientWidth;
+      const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+      track.scrollBy({
+        left: direction * (width + gap),
+        behavior: motionEnabled() ? 'smooth' : 'instant',
+      });
+    }
+
+    previous.addEventListener('click', () => slide(-1));
+    next.addEventListener('click', () => slide(1));
+    track.addEventListener('scroll', update, { passive: true });
+    track.addEventListener('keydown', event => {
+      if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+        event.preventDefault();
+        slide(event.key === 'ArrowRight' ? 1 : -1);
+      }
+    });
+    new ResizeObserver(update).observe(track);
+    update();
+
+    if (!('IntersectionObserver' in window)) return;
+    const emblems = [...track.querySelectorAll<HTMLElement>('.machine-emblem-frame')];
+    const visible = new Set<HTMLElement>();
+    const pending = new Map<HTMLElement, number>();
+
+    function scan(emblem: HTMLElement) {
+      if (emblem.dataset.scanPlayed || pending.has(emblem) || !visible.has(emblem) || !motionEnabled() || document.hidden) return;
+      const image = emblem.querySelector('img');
+      if (image && (!image.complete || !image.naturalWidth)) return;
+      // Allow the card's entrance transition and image paint to settle first.
+      pending.set(emblem, window.setTimeout(() => {
+        pending.delete(emblem);
+        if (!visible.has(emblem) || !motionEnabled() || document.hidden) return;
+        emblem.dataset.scanPlayed = 'true';
+        emblem.classList.add('is-scanning');
+        observer.unobserve(emblem);
+        const finish = () => emblem.classList.remove('is-scanning');
+        emblem.addEventListener('animationend', finish, { once: true });
+        window.setTimeout(finish, 750);
+      }, 250));
+    }
+
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        const emblem = entry.target as HTMLElement;
+        if (entry.isIntersecting && entry.intersectionRatio >= .65) {
+          visible.add(emblem);
+          scan(emblem);
+        } else {
+          visible.delete(emblem);
+          clearTimeout(pending.get(emblem));
+          pending.delete(emblem);
+        }
+      }
+    }, { threshold: .65 });
+
+    function syncScans() {
+      if (!motionEnabled() || document.hidden) {
+        pending.forEach(timer => clearTimeout(timer));
+        pending.clear();
+        emblems.forEach(emblem => emblem.classList.remove('is-scanning'));
+      } else visible.forEach(scan);
+    }
+
+    emblems.forEach(emblem => {
+      emblem.querySelector('img')?.addEventListener('load', () => scan(emblem), { once: true });
+      observer.observe(emblem);
+    });
+    window.addEventListener('bitacora:motionchange', syncScans);
+    document.addEventListener('visibilitychange', syncScans);
+  });
 </script>

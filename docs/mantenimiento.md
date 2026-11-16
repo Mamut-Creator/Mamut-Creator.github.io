@@ -26,12 +26,14 @@ Escribe el artículo en `src/content/writeups/nombre-maquina/index.md` y añade 
 ```powershell
 npm test
 npm run build
+npm run check:build
+npm run test:browser
 git add src/content/writeups/nombre-maquina
 git commit -m "Añade write-up de Nombre de la máquina"
 git push origin main
 ```
 
-Cada push a `main` instala las dependencias del lockfile, ejecuta las pruebas y compila el sitio. Solo si esas comprobaciones pasan se publica GitHub Pages. Los pull requests se comprueban, pero no despliegan.
+Cada push a `main` instala las dependencias del lockfile, ejecuta las pruebas y compila el sitio. La compilación incluye `astro check`; después se revisan recursos y enlaces locales y se ejecutan las pruebas de navegador en escritorio y móvil emulado. Solo si esas comprobaciones pasan se publica GitHub Pages. Los pull requests se comprueban, pero no despliegan.
 
 Para cambios de diseño amplios, usa una rama y un pull request; para una entrada revisada puedes actualizar `main` directamente. No necesitas subir `dist` manualmente ni usar una rama `gh-pages`.
 
