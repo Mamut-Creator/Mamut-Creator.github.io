@@ -9,33 +9,41 @@ const solved = posts.filter(post => post.frontmatter.status === 'resuelta');
 ---
 
 {solved.length > 0 && (
-  <section class="solved shell" id="coleccion" aria-label="Laboratorios resueltos" aria-roledescription="carrusel">
+  <section class="solved shell" id="coleccion" aria-label="Casos de laboratorio" aria-roledescription="carrusel">
     <div class="solved-heading">
-      <h2>Laboratorios resueltos</h2>
+      <h2>Casos de laboratorio</h2>
       <div class="slider-controls">
         <button type="button" data-slide="prev" aria-label="Máquinas anteriores">←</button>
         <button type="button" data-slide="next" aria-label="Máquinas siguientes">→</button>
       </div>
     </div>
-    <div class="machine-track" tabindex="0" aria-label="Desliza para ver todas las máquinas">
+    <div class="machine-track" tabindex="0" aria-label="Casos resueltos">
       {solved.map(({ frontmatter: machine, icon }) => (
         <article class="machine-card">
-          <a class="machine-cover" href={withBase(`/writeups/${machine.slug}/`)} aria-label={`Leer write-up de ${machine.title}`}>
-            <span class="machine-emblem-frame">
-              {icon
-                ? <img class="machine-emblem" src={icon} alt={`Logo de ${machine.title}`} loading="lazy" width="140" height="140" />
-                : <span class="machine-emblem-fallback" aria-hidden="true">{machine.os === 'Linux' ? '◈' : '⊞'}</span>}
-            </span>
-            <span class="cover-caption">Leer write-up ↗</span>
+          <a class="case-link" href={withBase(`/writeups/${machine.slug}/`)} aria-labelledby={`case-${machine.slug}`}>
+            <div class="case-visual" aria-hidden="true">
+              <span class="machine-emblem-frame">
+                {icon
+                  ? <img class="machine-emblem" src={icon} alt="" loading="lazy" width="96" height="96" />
+                  : <span class="machine-emblem-fallback">{machine.os === 'Linux' ? '◈' : '⊞'}</span>}
+              </span>
+            </div>
+            <div class="case-content">
+              <div class="case-title">
+                <h3 id={`case-${machine.slug}`}>{machine.title}</h3>
+                <span aria-hidden="true">↗</span>
+              </div>
+              <p class="case-summary">{machine.summary}</p>
+              <div class="case-meta">
+                <MachineMeta platform={machine.platform} os={machine.os} />
+                <span data-difficulty={machine.difficulty}>{machine.difficulty}</span>
+                {machine.demo && <span>Ejemplo</span>}
+              </div>
+            </div>
           </a>
-          <div class="card-info">
-            <a href={withBase(`/writeups/${machine.slug}/`)}><h3>{machine.title}</h3></a>
-            <span data-difficulty={machine.difficulty}>{machine.difficulty}</span>
-            <p><MachineMeta platform={machine.platform} os={machine.os} />{machine.demo && ' · Ejemplo'}</p>
-            {machine.machineUrl && (
-              <a class="platform-link" href={machine.machineUrl} target="_blank" rel="noopener noreferrer">Ir a la máquina ↗</a>
-            )}
-          </div>
+          {machine.machineUrl && (
+            <a class="platform-link" href={machine.machineUrl} target="_blank" rel="noopener noreferrer">Ir a la máquina ↗</a>
+          )}
         </article>
       ))}
     </div>
@@ -48,17 +56,20 @@ const solved = posts.filter(post => post.frontmatter.status === 'resuelta');
 
   document.querySelectorAll<HTMLElement>('.solved').forEach(section => {
     const track = section.querySelector<HTMLElement>('.machine-track')!;
+    const controls = section.querySelector<HTMLElement>('.slider-controls')!;
     const previous = section.querySelector<HTMLButtonElement>('[data-slide="prev"]')!;
     const next = section.querySelector<HTMLButtonElement>('[data-slide="next"]')!;
     const status = section.querySelector<HTMLElement>('.slider-status')!;
     const cards = [...track.querySelectorAll<HTMLElement>('.machine-card')];
 
     function update() {
+      const hasOverflow = track.scrollWidth > track.clientWidth + 2;
+      controls.hidden = !hasOverflow;
       previous.disabled = track.scrollLeft <= 2;
       next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
       const start = track.getBoundingClientRect().left;
       const index = Math.max(0, cards.findIndex(card => card.getBoundingClientRect().right > start + 5));
-      const text = `${index + 1} / ${cards.length} máquinas · Desliza para explorar`;
+      const text = hasOverflow ? `Caso ${index + 1} de ${cards.length}` : '';
       if (status.textContent !== text) status.textContent = text;
     }
 

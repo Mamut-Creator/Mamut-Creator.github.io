@@ -1,9 +1,0 @@
----
-const { text } = Astro.props as { text: string };
----
-<span class="typewriter" data-typewriter>
-  <span class="sr-only">{text}</span>
-  <span aria-hidden="true">
-    {Array.from(text).map(char => <span class="type-char">{char}</span>)}
-  </span>
-</span>
