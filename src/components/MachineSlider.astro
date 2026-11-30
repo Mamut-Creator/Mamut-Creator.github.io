@@ -24,7 +24,7 @@ const solved = posts.filter(post => post.frontmatter.status === 'resuelta');
             <div class="case-visual" aria-hidden="true">
               <span class="machine-emblem-frame">
                 {icon
-                  ? <img class="machine-emblem" src={icon} alt="" loading="lazy" width="96" height="96" />
+                  ? <img class="machine-emblem" src={icon} alt="" loading="lazy" width="112" height="112" />
                   : <span class="machine-emblem-fallback">{machine.os === 'Linux' ? '◈' : '⊞'}</span>}
               </span>
             </div>

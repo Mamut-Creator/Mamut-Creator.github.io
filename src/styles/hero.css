@@ -4,7 +4,7 @@
   gap:10px;
   flex:none;
   color:#eff7ff;
-  font:700 22px/1.02 system-ui,sans-serif;
+  font:650 24px/1.02 Oxanium,'Maple Mono',monospace;
 }
 .brand img {
   flex:none;
@@ -22,12 +22,12 @@
   overflow:hidden;
   margin-block:24px 32px;
   padding:36px 18px 28px;
-  border:1px solid #2a4861;
+  border:1px solid #26384c;
   border-radius:14px;
   background:
-    radial-gradient(ellipse at 50% 6%,#173e66 0%,transparent 70%),
-    radial-gradient(ellipse at 99% 100%,#123531b0,transparent 44%),
-    #0b1422;
+    radial-gradient(ellipse at 65% 18%,#102038,transparent 62%),
+    radial-gradient(ellipse at 95% 100%,#0e1c22,transparent 47%),
+    #080d17;
   text-align:center;
 }
 .hero::before,.hero::after {
@@ -39,8 +39,8 @@
 .hero::before {
   inset:0;
   background-image:
-    radial-gradient(circle,#80caff4d 1px,transparent 1.5px),
-    linear-gradient(120deg,transparent 20%,#71c5ff13 20% 20.4%,transparent 20.4% 75%,#bcff731a 75% 75.4%,transparent 75.4%);
+    radial-gradient(circle,#7399c037 1px,transparent 1.5px),
+    linear-gradient(120deg,transparent 20%,#71c5ff0d 20% 20.4%,transparent 20.4% 75%,#bcff7310 75% 75.4%,transparent 75.4%);
   background-size:19px 19px,100% 100%;
   -webkit-mask-image:radial-gradient(ellipse at center,transparent 26%,#000 90%);
   mask-image:radial-gradient(ellipse at center,transparent 26%,#000 90%);
@@ -61,7 +61,7 @@
   justify-content:center;
   gap:9px;
   margin-bottom:12px;
-  color:#c0d9ee;
+  color:#bbc9d9;
   text-transform:uppercase;
 }
 .hero .eyebrow::before {
@@ -76,10 +76,10 @@
 .hero h1 {
   margin-bottom:24px;
   color:#f1f8ff;
-  font-family:system-ui,sans-serif;
-  font-size:clamp(40px,7.8vw,82px);
-  font-weight:750;
-  letter-spacing:-.049em;
+  font-family:Oxanium,'Maple Mono',monospace;
+  font-size:clamp(40px,7.3vw,76px);
+  font-weight:650;
+  letter-spacing:-.035em;
   line-height:1.05;
   text-wrap:balance;
 }
@@ -87,6 +87,10 @@
   position:relative;
   display:inline-block;
   animation:name-rise .55s ease-out both;
+}
+.hero-name-neon {
+  color:#72efff;
+  text-shadow:0 0 5px #72efff80,0 0 28px #259de887;
 }
 .name-signal {
   position:absolute;
@@ -139,31 +143,31 @@
   font-size:var(--text-small);
 }
 .hero .explore {
-  border-color:#66d4f3;
-  background:#68dcfa;
-  color:#09202e;
+  border-color:#4b9eb1;
+  background:#0e1b25;
+  color:#91edfc;
   font-weight:650;
   transition:background .18s,box-shadow .18s;
 }
 .hero .explore:hover,.hero .explore:focus-visible {
   gap:9px;
-  border-color:#b8f2ff;
-  background:#a4eeff;
-  color:#09202e;
+  border-color:#91edfc;
+  background:#182a36;
+  color:#c0f6ff;
   box-shadow:0 0 18px #61ddff40;
 }
 .hero .explore span {
   color:inherit;
 }
 .hero-github {
-  border-color:#45627a;
-  background:#101d2a;
+  border-color:#3a4859;
+  background:#0d1520;
   color:#e5f1ff;
   transition:background .18s,border-color .18s;
 }
 .hero-github:hover,.hero-github:focus-visible {
   border-color:var(--accent);
-  background:#182e45;
+  background:#152334;
 }
 .hero-github svg {
   width:16px;

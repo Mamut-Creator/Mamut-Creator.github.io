@@ -38,7 +38,7 @@
   position:relative
 }
 .machine-card {
-  --emblem-size:76px;
+  --emblem-size:112px;
   display:flex;
   flex:0 0 calc((100% - 20px) / 2);
   flex-direction:column;
@@ -51,7 +51,7 @@
 .case-link {
   display:grid;
   flex:1;
-  grid-template-columns:112px minmax(0,1fr);
+  grid-template-columns:144px minmax(0,1fr);
   min-height:155px;
 }
 .case-link:focus-visible {
@@ -60,11 +60,11 @@
 .case-visual {
   display:grid;
   place-items:center;
-  border-right:1px solid #26435a;
-  background:radial-gradient(ellipse at center,#347aba38,transparent 72%),
-    repeating-linear-gradient(0deg,transparent 0 18px,#78bef01c 18px 19px),
-    repeating-linear-gradient(90deg,transparent 0 18px,#78bef01c 18px 19px),
-    #0e1e30;
+  border-right:1px solid #25374a;
+  background:radial-gradient(ellipse at center,#32648b38,transparent 72%),
+    repeating-linear-gradient(0deg,transparent 0 18px,#78bef014 18px 19px),
+    repeating-linear-gradient(90deg,transparent 0 18px,#78bef014 18px 19px),
+    #0b1421;
 }
 .case-content {
   display:flex;
@@ -269,11 +269,11 @@
 }
 @media(max-width:700px) {
   .machine-card {
-    --emblem-size:50px;
+    --emblem-size:76px;
     flex-basis:calc(100% - 24px);
   }
   .case-link {
-    grid-template-columns:67px minmax(0,1fr);
+    grid-template-columns:96px minmax(0,1fr);
   }
   .case-content {
     padding:13px 11px;
@@ -294,5 +294,13 @@
   }
   .machine-title h1 {
     font-size:42px
+  }
+}
+@media(max-width:350px) {
+  .machine-card {
+    --emblem-size:64px;
+  }
+  .case-link {
+    grid-template-columns:82px minmax(0,1fr);
   }
 }

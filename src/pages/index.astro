@@ -7,13 +7,16 @@ import MachineArchive from '../components/MachineArchive.astro';
 import { posts } from '../lib/posts';
 import { site } from '../lib/site';
 const caseAnchor = posts.some(post => post.frontmatter.status === 'resuelta') ? '#coleccion' : '#archivo';
+const [givenName, ...familyName] = site.author.split(' ');
 ---
 
 <Layout>
   <section class="hero shell" aria-labelledby="hero-title">
     <div class="hero-content">
       <p class="eyebrow">Ciberseguridad aplicada</p>
-      <h1 id="hero-title"><span class="hero-name">{site.author}<span class="name-signal" aria-hidden="true"></span></span></h1>
+      <h1 id="hero-title">
+        <span class="hero-name">{givenName}{' '}<span class="hero-name-neon">{familyName.join(' ')}</span><span class="name-signal" aria-hidden="true"></span></span>
+      </h1>
       <p class="lead">Investigo vulnerabilidades en laboratorios, conecto pistas y documento la evidencia detrás de cada hallazgo.</p>
       <div class="hero-actions flex flex-wrap items-center justify-center gap-3">
         <a class="explore" href={caseAnchor}>Explorar casos <span aria-hidden="true">↓</span></a>
