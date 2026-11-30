@@ -3,4 +3,14 @@ import { withBase } from '../lib/paths.mjs';
 import Layout from '../layouts/Layout.astro';
 import { site } from '../lib/site';
 ---
-<Layout title="Acerca — Bitácora"><section class="about shell"><p class="eyebrow">ACERCA DEL PROYECTO</p><h1>Aprender.<br/>Y dejar constancia.</h1><div class="prose"><p>Soy {site.author}. Bitácora es mi espacio personal para documentar lo que aprendo resolviendo máquinas de ciberseguridad.</p><p>En cada entrada quiero recoger las pistas, las decisiones y los errores que forman parte del proceso. El objetivo es poder volver a mis notas y compartir el razonamiento con quien esté aprendiendo también.</p></div><a class="explore" href={withBase('/#archivo')}>Volver al archivo <span>↗</span></a></section></Layout>
+<Layout title="Sobre mí" description="Conoce a Jorge Romero y su forma de documentar laboratorios de ciberseguridad.">
+  <section class="about shell">
+    <p class="eyebrow">Sobre mí</p>
+    <h1>{site.author}</h1>
+    <div class="prose">
+      <p>Practico ciberseguridad en laboratorios de Hack The Box. En este portafolio comparto cómo enumero servicios, analizo vulnerabilidades y documento los hallazgos de cada máquina.</p>
+      <p>En mis write-ups explico qué pistas guiaron mis decisiones, qué pruebas me permitieron comprobar cada hallazgo y qué aprendí de los caminos que descarté.</p>
+    </div>
+    <a class="explore" href={withBase('/#archivo')}>Ver write-ups <span aria-hidden="true">↗</span></a>
+  </section>
+</Layout>

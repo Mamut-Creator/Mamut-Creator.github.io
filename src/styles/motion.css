@@ -119,23 +119,9 @@
 .reveal-ready.is-revealed {
   will-change:auto
 }
-.spotlight {
-  animation:spotlight 650ms ease-out forwards,light-drift 12s ease-in-out 800ms infinite alternate;
-  transform-origin:30% 20%
-}
 @keyframes caret-pulse {
   50% {
     opacity:0
-  }
-}
-@keyframes light-drift {
-  from {
-    transform:translate(0,0) scale(1);
-    opacity:.75
-  }
-  to {
-    transform:translate(14px,7px) scale(1.025);
-    opacity:.95
   }
 }
 @media(max-width:700px) {
@@ -165,10 +151,6 @@
   }
 }
 @media(prefers-reduced-motion:reduce) {
-  html:not([data-motion="on"]) .spotlight {
-    animation:none!important;
-    opacity:.8
-  }
   .type-char {
     opacity:1!important
   }

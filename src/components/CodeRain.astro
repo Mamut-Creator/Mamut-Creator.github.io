@@ -74,13 +74,8 @@ const streams = [
     .rain-lane:nth-child(2),.rain-lane:nth-child(4),.rain-lane:nth-child(7),.rain-lane:nth-child(9),.rain-lane:nth-child(11),.rain-lane:nth-child(13) { display:none; }
     .terminal-feed { font-size:10px; }
   }
-  /* A paused background retains visible trails at different heights. */
-  :global(html[data-motion="off"]) .terminal-feed {
-    transform:translateY(calc(var(--x) * 3));
-    opacity:var(--strength);
-  }
   @media(prefers-reduced-motion:reduce) {
-    :global(html:not([data-motion="on"])) .terminal-feed {
+    .terminal-feed {
       animation:none;
       transform:translateY(calc(var(--x) * 3));
       opacity:var(--strength);
@@ -91,12 +86,10 @@ const streams = [
 </style>
 
 <script>
-  import { motionEnabled } from '../lib/motion-preference';
   const background = document.querySelector<HTMLElement>('.code-rain');
   function syncBackground() {
-    background?.style.setProperty('--background-play-state', document.hidden || !motionEnabled() ? 'paused' : 'running');
+    background?.style.setProperty('--background-play-state', document.hidden ? 'paused' : 'running');
   }
-  window.addEventListener('bitacora:motionchange', syncBackground);
   document.addEventListener('visibilitychange', syncBackground);
   window.addEventListener('pageshow', syncBackground);
   syncBackground();

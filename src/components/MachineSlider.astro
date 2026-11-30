@@ -9,9 +9,9 @@ const solved = posts.filter(post => post.frontmatter.status === 'resuelta');
 ---
 
 {solved.length > 0 && (
-  <section class="solved shell" id="coleccion" aria-label="Máquinas resueltas" aria-roledescription="carrusel">
+  <section class="solved shell" id="coleccion" aria-label="Laboratorios resueltos" aria-roledescription="carrusel">
     <div class="solved-heading">
-      <div><p class="eyebrow">LA COLECCIÓN</p><h2>Máquinas resueltas</h2></div>
+      <h2>Laboratorios resueltos</h2>
       <div class="slider-controls">
         <button type="button" data-slide="prev" aria-label="Máquinas anteriores">←</button>
         <button type="button" data-slide="next" aria-label="Máquinas siguientes">→</button>
@@ -44,7 +44,7 @@ const solved = posts.filter(post => post.frontmatter.status === 'resuelta');
 )}
 
 <script>
-  import { motionEnabled } from '../lib/motion-preference';
+  import { motionEnabled, motionPreference } from '../lib/motion-preference';
 
   document.querySelectorAll<HTMLElement>('.solved').forEach(section => {
     const track = section.querySelector<HTMLElement>('.machine-track')!;
@@ -131,7 +131,7 @@ const solved = posts.filter(post => post.frontmatter.status === 'resuelta');
       emblem.querySelector('img')?.addEventListener('load', () => scan(emblem), { once: true });
       observer.observe(emblem);
     });
-    window.addEventListener('bitacora:motionchange', syncScans);
+    motionPreference.addEventListener('change', syncScans);
     document.addEventListener('visibilitychange', syncScans);
   });
 </script>

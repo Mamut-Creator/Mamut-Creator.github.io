@@ -1,8 +1,8 @@
-# Jorge Romero · Bitácora
+# Jorge Romero · Portafolio de ciberseguridad
 
-Mi portfolio de ciberseguridad: un espacio para documentar máquinas, explorar técnicas y dejar constancia de lo aprendido.
+Análisis de vulnerabilidades y write-ups de laboratorios de ciberseguridad.
 
-**[Visitar el portfolio →](https://mamut-creator.github.io/)**
+**[Visitar el portafolio →](https://mamut-creator.github.io/)**
 
 ## Aprender y documentar
 
@@ -15,7 +15,7 @@ Cada write-up busca explicar el recorrido: las primeras pistas, las decisiones, 
 
 ## El proyecto
 
-Una web estática construida con **Astro**, **Aceternity UI** y **Tailwind CSS**, con artículos en Markdown y una carpeta de imágenes por máquina. Incluye búsqueda, filtros, visor de capturas con zoom y bloques de código resaltados.
+El sitio está construido con **Astro** y **Tailwind CSS**. El catálogo ofrece búsqueda y filtros. Los artículos se escriben en Markdown e incluyen un visor de capturas y bloques de código resaltados.
 
 GitHub Actions comprueba y publica el sitio automáticamente en GitHub Pages.
 

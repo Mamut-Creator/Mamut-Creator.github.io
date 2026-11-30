@@ -13,7 +13,7 @@ export function parseHighlightedLines(meta = '') {
 }
 
 export const lineHighlight = {
-  name: 'bitacora-line-highlight',
+  name: 'portfolio-line-highlight',
   line(node, number) {
     if (parseHighlightedLines(this.options.meta?.__raw).has(number)) {
       this.addClassToHast(node, 'highlighted');
