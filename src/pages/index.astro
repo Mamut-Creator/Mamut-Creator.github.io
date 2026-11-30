@@ -1,24 +1,28 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import Typewriter from '../components/Typewriter.astro';
+import GitHub from '../assets/icons/github.svg';
+import MachineMeta from '../components/MachineMeta.astro';
 import MachineSlider from '../components/MachineSlider.astro';
 import MachineArchive from '../components/MachineArchive.astro';
 import { posts } from '../lib/posts';
 import { site } from '../lib/site';
-import { withBase } from '../lib/paths.mjs';
+const caseAnchor = posts.some(post => post.frontmatter.status === 'resuelta') ? '#coleccion' : '#archivo';
+const [givenName, ...familyName] = site.author.split(' ');
 ---
 
 <Layout>
-  <section class="hero shell">
-    <div class="hero-backdrop" aria-hidden="true"></div>
+  <section class="hero shell" aria-labelledby="hero-title">
     <div class="hero-content">
-      <p class="eyebrow">{site.name}</p>
-      <h1><Typewriter text={site.author} /></h1>
-      <p class="lead">Analizo vulnerabilidades en laboratorios y documento el proceso detrás de cada hallazgo.</p>
-      <div class="hero-actions">
-        <a class="explore" href="#archivo">Ver write-ups <span aria-hidden="true">↓</span></a>
-        <a class="hero-about" href={withBase('/acerca/')}>Sobre mí <span aria-hidden="true">↗</span></a>
+      <p class="eyebrow">Ciberseguridad aplicada</p>
+      <h1 id="hero-title">
+        <span class="hero-name">{givenName}{' '}<span class="hero-name-neon">{familyName.join(' ')}</span><span class="name-signal" aria-hidden="true"></span></span>
+      </h1>
+      <p class="lead">Investigo vulnerabilidades en laboratorios, conecto pistas y documento la evidencia detrás de cada hallazgo.</p>
+      <div class="hero-actions flex flex-wrap items-center justify-center gap-3">
+        <a class="explore" href={caseAnchor}>Explorar casos <span aria-hidden="true">↓</span></a>
+        <a class="hero-github" href={site.github}><GitHub aria-hidden="true" /> GitHub <span aria-hidden="true">↗</span></a>
       </div>
+      <div class="hero-context"><MachineMeta platform="Hack The Box" os="Linux" /></div>
     </div>
   </section>
   <MachineSlider posts={posts} />

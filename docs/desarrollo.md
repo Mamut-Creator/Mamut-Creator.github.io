@@ -42,7 +42,7 @@ Para destacar líneas, añade los números al lenguaje del bloque, por ejemplo `
 
 Prueba del parser de líneas: `node --test tests/line-highlight.test.mjs` desde esta carpeta. Los archivos de `dist/` y `outputs/` se generan, no se versionan.
 
-La portada usa una retícula en perspectiva y un halo que se animan con CSS en `src/styles/hero.css`. Puedes iniciar el sitio con `npm install` y `npm run dev` desde la raíz del repositorio o la carpeta contenedora. Si PowerShell bloquea `npm.ps1`, usa `npm.cmd install` y `npm.cmd run dev`.
+La portada anima con CSS el nombre y la línea luminosa que lo subraya. El panel usa un fondo estático con puntos y acentos en cian y verde. Puedes iniciar el sitio con `npm install` y `npm run dev` desde la raíz del repositorio o la carpeta contenedora. Si PowerShell bloquea `npm.ps1`, usa `npm.cmd install` y `npm.cmd run dev`.
 
 ## Tipografías y movimiento
 
@@ -56,7 +56,7 @@ El fondo compartido (`src/components/CodeRain.astro`) utiliza cascadas verticale
 
 `src/styles/responsive.css` concentra los ajustes para pantallas pequeñas: tipografía, áreas táctiles, comandos con desplazamiento propio y visor centrado. La luz decorativa queda recortada en su contenedor para que no ensanche la página. El efecto de escritura revela caracteres sin depender de Web Animations; las entradas de contenido usan transiciones CSS y se restablecen al volver desde la caché de navegación.
 
-Las máscaras del fondo incluyen el prefijo de WebKit. Las animaciones de entrada esperan a que la página esté visible y pueden arrancar aunque se retrase la carga de las fuentes. Las comprobaciones de tamaño en el navegador de escritorio no sustituyen la prueba en un dispositivo iOS real.
+Las máscaras del fondo incluyen el prefijo de WebKit. El nombre y su subrayado se animan sin esperar a JavaScript ni a la carga de las fuentes. Las comprobaciones de tamaño en el navegador de escritorio no sustituyen la prueba en un dispositivo iOS real.
 
 La luz se coloca en una capa del ancho de la pantalla con desvanecido vertical. Su contenedor no depende del tamaño del título ni de la caja de la cabecera, para evitar bordes rectangulares visibles.
 
@@ -66,9 +66,9 @@ La luz se coloca en una capa del ancho de la pantalla con desvanecido vertical. 
 
 `ReadingProgress.astro` muestra una barra fija de 3 px solo en los artículos. Calcula el progreso desde el inicio del contenido hasta que su final alcanza la ventana, limita el resultado entre 0 y 100 y lo recalcula al cambiar el tamaño del artículo (incluidas las imágenes de carga diferida). Funciona independientemente de las animaciones decorativas.
 
-Las animaciones se activan por defecto en escritorio y móvil según la preferencia de movimiento del sistema. Con movimiento reducido, la cascada y la retícula quedan estáticas. La cascada se detiene mientras la pestaña está oculta.
+Las animaciones se activan por defecto en escritorio y móvil según la preferencia de movimiento del sistema. Con movimiento reducido se mantiene el subrayado estático. La cascada se detiene mientras la pestaña está oculta.
 
-El campo opcional `icon: images/logo.png` permite usar el logo limpio junto al título (84 px en escritorio, 64 px en móvil), separado de `cover`. Las tarjetas muestran el icono centrado sobre una retícula azul con un reflejo verde tenue; el archivo muestra solo el icono circular, sin panel. Si no se define `icon`, esas vistas usan un símbolo del sistema operativo. No hace falta repetir el logo dentro del artículo. Para una portada horizontal dentro del Markdown usa `![Portada de la máquina](./images/portada.webp "portada")`: queda centrada, con un ancho máximo de 400 px, sin afectar al tamaño de las capturas.
+El campo opcional `icon: images/logo.png` permite usar el logo limpio junto al título (84 px en escritorio, 64 px en móvil), separado de `cover`. Las tarjetas muestran el logo sobre una retícula azul junto al resumen y permiten abrir el caso desde toda la tarjeta. Si no se define `icon`, esas vistas usan un símbolo del sistema operativo. Para una portada horizontal dentro del Markdown usa `![Portada de la máquina](./images/portada.webp "portada")`; queda centrada con un ancho máximo de 400 px.
 
 `ArticleIndex.astro` marca la sección actual con `aria-current="location"` y actualiza el fragmento de la URL al desplazarse mediante `history.replaceState`, conservando los parámetros de consulta y sin llenar el historial. Los enlaces del índice mantienen el salto nativo a sus encabezados.
 

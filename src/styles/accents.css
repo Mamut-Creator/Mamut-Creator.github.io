@@ -12,8 +12,8 @@
   color:#b5c4d6
 }
 .machine-card {
-  border-color:#263c55;
-  background:#0c1727
+  border-color:#26364a;
+  background:#0b1320
 }
 .search {
   color:#a1ccdf;
@@ -72,13 +72,13 @@ a:focus-visible,button:focus-visible,input:focus-visible {
   box-shadow:inset 3px 0 var(--accent);
   outline-color:var(--accent-soft)
 }
-.card-info [data-difficulty="Fácil"],.article-heading [data-difficulty="Fácil"],.entry[data-difficulty="Fácil"] .level {
+.case-meta [data-difficulty="Fácil"],.article-heading [data-difficulty="Fácil"],.entry[data-difficulty="Fácil"] .level {
   color:var(--lime)
 }
-.card-info [data-difficulty="Media"],.article-heading [data-difficulty="Media"],.entry[data-difficulty="Media"] .level {
+.case-meta [data-difficulty="Media"],.article-heading [data-difficulty="Media"],.entry[data-difficulty="Media"] .level {
   color:#e8bf74
 }
-.card-info [data-difficulty="Difícil"],.article-heading [data-difficulty="Difícil"],.entry[data-difficulty="Difícil"] .level {
+.case-meta [data-difficulty="Difícil"],.article-heading [data-difficulty="Difícil"],.entry[data-difficulty="Difícil"] .level {
   color:#ee9a91
 }
 .reading-progress {

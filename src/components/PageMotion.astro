@@ -1,53 +1,37 @@
 <script>
-import { motionEnabled, motionPreference } from '../lib/motion-preference';
-const blocks=[...document.querySelectorAll<HTMLElement>('[data-typewriter]')];
-const timers=new Set<number>();
-let observer:IntersectionObserver|undefined;
-let pendingEntry=true;
-function finish(){
- timers.forEach(timer=>clearTimeout(timer));timers.clear();observer?.disconnect();
- blocks.forEach(block=>{block.classList.remove('is-typing');block.querySelector('.is-current')?.classList.remove('is-current')});
- document.querySelectorAll('.reveal-ready').forEach(node=>node.classList.add('is-revealed'));
-}
-function type(block:HTMLElement){
- const chars=[...block.querySelectorAll<HTMLElement>('.type-char')];
- chars.forEach(char=>char.classList.remove('is-visible','is-current'));
- block.classList.add('is-typing');let index=0;
- const next=()=>{
-  if(!motionEnabled()||document.hidden){pendingEntry=true;finish();return;}
-  block.querySelector('.is-current')?.classList.remove('is-current');
-  if(index>=chars.length){block.classList.remove('is-typing');return;}
-  chars[index++].classList.add('is-visible','is-current');
-  const timer=window.setTimeout(()=>{timers.delete(timer);next()},30);timers.add(timer);
- };next();
-}
-function start(){
- finish();if(!motionEnabled()||document.hidden){pendingEntry=true;return;}
- pendingEntry=false;
- blocks.forEach(type);
- // Never hide or transform a complete article: long blocks may never reach
- // an intersection ratio, and transformed parents break sticky navigation.
- const nodes=[...document.querySelectorAll<HTMLElement>('.solved-heading,.machine-card,.archive-top,.entry,.article-heading,.about h1,.hero .lead,.hero .explore,.prose h2')];
- if(!('IntersectionObserver' in window))return;
- observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
-  if(entry.isIntersecting){entry.target.classList.add('is-revealed');observer?.unobserve(entry.target)}
- }),{threshold:0,rootMargin:'0px 0px -24px 0px'});
- nodes.forEach((node,index)=>{
-  // Content already reached by the reader stays visible, including on a
-  // restored tab or a direct visit to an article anchor.
-  const reached=node.getBoundingClientRect().top<window.innerHeight-24;
-  node.classList.toggle('is-revealed',reached);
-  node.classList.add('reveal-ready');
-  node.style.setProperty('--reveal-delay',`${node.classList.contains('machine-card')?index%3*50:0}ms`);
- });
- // Safari necesita un estado inicial calculado antes de iniciar la transición.
- if(nodes.length)void nodes[0].offsetWidth;
- requestAnimationFrame(()=>{if(motionEnabled())nodes.forEach(node=>observer?.observe(node))});
-}
-const ready=document.fonts?.ready||Promise.resolve();
-Promise.race([ready,new Promise<void>(resolve=>window.setTimeout(resolve,500))]).then(()=>{if(pendingEntry)start()});
-motionPreference.addEventListener('change',start);
-document.addEventListener('visibilitychange',()=>{if(document.hidden){pendingEntry=true;finish()}else if(pendingEntry)start()});
-window.addEventListener('pagehide',finish);
-window.addEventListener('pageshow',event=>{if(event.persisted)start()});
+  import { motionEnabled, motionPreference } from '../lib/motion-preference';
+
+  const targets = document.querySelectorAll<HTMLElement>(
+    '.solved-heading, .machine-card, .archive-top, .entry, .article-heading, .about h1, .prose h2',
+  );
+  let observer: IntersectionObserver | undefined;
+
+  function syncReveals() {
+    observer?.disconnect();
+    if (!motionEnabled() || document.hidden || !('IntersectionObserver' in window)) {
+      targets.forEach(node => node.classList.remove('reveal-ready'));
+      return;
+    }
+
+    const nearViewport = window.innerHeight - 24;
+    observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.add('is-revealed');
+        observer?.unobserve(entry.target);
+      }
+    }, { rootMargin: '0px 0px -24px 0px' });
+
+    targets.forEach(node => {
+      if (node.getBoundingClientRect().top < nearViewport) node.classList.add('is-revealed');
+      if (node.classList.contains('is-revealed')) return;
+      node.classList.add('reveal-ready');
+      observer?.observe(node);
+    });
+  }
+
+  syncReveals();
+  motionPreference.addEventListener('change', syncReveals);
+  document.addEventListener('visibilitychange', syncReveals);
+  window.addEventListener('pageshow', event => { if (event.persisted) syncReveals(); });
 </script>

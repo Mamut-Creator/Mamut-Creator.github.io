@@ -104,10 +104,16 @@ test('portfolio animation runs by default and respects reduced motion', async ({
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.goto('./');
   await expect(page.getByRole('heading', { level: 1, name: 'Jorge Romero' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Explorar casos' })).toHaveAttribute('href', '#coleccion');
+  await expect(page.locator('.case-link').first()).toBeInViewport({ ratio: 0.25 });
   await expect(page.getByRole('button', { name: /animaciones/i })).toHaveCount(0);
+  const signal = page.locator('.name-signal');
+  await expect.poll(() => signal.evaluate(node => getComputedStyle(node, '::after').animationName)).toBe('name-sweep');
+  const initialTransform = await signal.evaluate(node => getComputedStyle(node, '::after').transform);
+  await expect.poll(() => signal.evaluate(node => getComputedStyle(node, '::after').transform)).not.toBe(initialTransform);
   await expect(page.locator('.terminal-feed').first()).not.toHaveCSS('animation-name', 'none');
   await expect(page.locator('.terminal-feed').first()).toHaveCSS('animation-play-state', 'running');
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await expect(page.locator('.terminal-feed').first()).toHaveCSS('animation-name', 'none');
-  await expect.poll(() => page.locator('.hero-backdrop').evaluate(backdrop => getComputedStyle(backdrop, '::after').animationName)).toBe('none');
+  await expect.poll(() => signal.evaluate(node => getComputedStyle(node, '::after').animationName)).toBe('none');
 });

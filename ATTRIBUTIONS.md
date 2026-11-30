@@ -10,5 +10,5 @@ Las tipografías se sirven desde `public/fonts/` junto con sus licencias SIL OFL
 
 ## Iconos
 
-Los logotipos de [Hack The Box](https://simpleicons.org/?q=hackthebox) y [Linux](https://simpleicons.org/?q=linux) proceden de Simple Icons e identifican la plataforma y el sistema de cada máquina. Las marcas pertenecen a sus titulares.
+Los logotipos de [Hack The Box](https://simpleicons.org/?q=hackthebox), [Linux](https://simpleicons.org/?q=linux) y [GitHub](https://simpleicons.org/?q=github) proceden de Simple Icons. Las marcas pertenecen a sus titulares.
 

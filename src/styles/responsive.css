@@ -12,12 +12,6 @@ body {
   z-index:1;
   min-width:0
 }
-.typewriter.is-typing .type-char {
-  visibility:hidden
-}
-.typewriter.is-typing .type-char.is-visible {
-  visibility:visible
-}
 .reveal-ready {
   opacity:0;
   transform:translate3d(0,12px,0);
@@ -240,20 +234,10 @@ body {
     width:42px;
     height:42px
   }
-  .machine-card {
-    flex-basis:85%;
-    max-width:330px
-  }
-  .machine-cover img {
-    height:180px
-  }
   .machine-track {
     gap:16px;
     scroll-padding-inline:0;
     touch-action:pan-x pan-y
-  }
-  .card-info {
-    padding:18px
   }
   .article {
     padding-block:24px 50px
@@ -435,8 +419,5 @@ body {
     opacity:1;
     transform:none;
     transition:none
-  }
-  .typewriter.is-typing .type-char {
-    visibility:visible
   }
 }

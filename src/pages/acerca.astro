@@ -3,14 +3,14 @@ import { withBase } from '../lib/paths.mjs';
 import Layout from '../layouts/Layout.astro';
 import { site } from '../lib/site';
 ---
-<Layout title="Sobre mí" description="Conoce a Jorge Romero y su forma de documentar laboratorios de ciberseguridad.">
+<Layout title="Sobre mí" description="El enfoque de Jorge Romero para investigar vulnerabilidades y documentar evidencia en laboratorios de ciberseguridad.">
   <section class="about shell">
     <p class="eyebrow">Sobre mí</p>
     <h1>{site.author}</h1>
     <div class="prose">
-      <p>Practico ciberseguridad en laboratorios de Hack The Box. En este portafolio comparto cómo enumero servicios, analizo vulnerabilidades y documento los hallazgos de cada máquina.</p>
-      <p>En mis write-ups explico qué pistas guiaron mis decisiones, qué pruebas me permitieron comprobar cada hallazgo y qué aprendí de los caminos que descarté.</p>
+      <p>Me interesa entender por qué falla un sistema y poder explicar cómo llegué a esa conclusión. Practico en laboratorios de Hack The Box y documento el recorrido desde la primera pista hasta la evidencia que confirma el hallazgo.</p>
+      <p>Cada caso recoge las decisiones que cambiaron el rumbo, los caminos que descarté y lo que aprendí. Cuando el caso lo permite, también explico qué control habría evitado el fallo.</p>
     </div>
-    <a class="explore" href={withBase('/#archivo')}>Ver write-ups <span aria-hidden="true">↗</span></a>
+    <a class="explore" href={withBase('/#archivo')}>Explorar los análisis <span aria-hidden="true">↗</span></a>
   </section>
 </Layout>
