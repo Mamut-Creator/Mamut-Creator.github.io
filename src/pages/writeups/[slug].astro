@@ -24,9 +24,9 @@ const headings = getHeadings();
 const emblem = post.icon || post.cover;
 ---
 
-<Layout title={`${machine.title} — Bitácora`} description={machine.summary} image={post.cover || post.icon} article={machine} noindex={machine.draft}>
+<Layout title={machine.title} description={machine.summary} image={post.cover || post.icon} article={machine} noindex={machine.draft}>
   <article class="article shell">
-    <a class="back" href={withBase('/#archivo')}>← Volver al archivo</a>
+    <a class="back" href={withBase('/#archivo')}>← Volver a los write-ups</a>
     <div class="article-heading">
       <p class="eyebrow">
         <MachineMeta platform={machine.platform} os={machine.os} />

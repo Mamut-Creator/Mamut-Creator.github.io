@@ -45,7 +45,7 @@ body {
 .filter-bar button {
   min-height:40px
 }
-.archive-note,.slider-status,#empty,.example,footer,.motion-toggle {
+.archive-note,.slider-status,#empty,.example,footer {
   font-size:var(--text-small);
   line-height:1.75
 }

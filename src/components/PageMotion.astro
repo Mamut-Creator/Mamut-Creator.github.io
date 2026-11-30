@@ -1,5 +1,5 @@
 <script>
-import { motionEnabled } from '../lib/motion-preference';
+import { motionEnabled, motionPreference } from '../lib/motion-preference';
 const blocks=[...document.querySelectorAll<HTMLElement>('[data-typewriter]')];
 const timers=new Set<number>();
 let observer:IntersectionObserver|undefined;
@@ -46,7 +46,7 @@ function start(){
 }
 const ready=document.fonts?.ready||Promise.resolve();
 Promise.race([ready,new Promise<void>(resolve=>window.setTimeout(resolve,500))]).then(()=>{if(pendingEntry)start()});
-window.addEventListener('bitacora:motionchange',start);
+motionPreference.addEventListener('change',start);
 document.addEventListener('visibilitychange',()=>{if(document.hidden){pendingEntry=true;finish()}else if(pendingEntry)start()});
 window.addEventListener('pagehide',finish);
 window.addEventListener('pageshow',event=>{if(event.persisted)start()});

@@ -10,10 +10,7 @@ const difficulties = ['Todas', 'Fácil', 'Media', 'Difícil'];
 
 <section class="archive shell" id="archivo" data-machine-archive>
   <div class="archive-top">
-    <div>
-      <p class="eyebrow">EL ARCHIVO</p>
-      <h2>Write-ups</h2>
-    </div>
+    <h2>Write-ups</h2>
     <label class="search" hidden={posts.length === 0}>
       <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
         <circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 4 4" />
@@ -54,7 +51,6 @@ const difficulties = ['Todas', 'Fácil', 'Media', 'Difícil'];
     {posts.length ? 'No hay máquinas que coincidan con tu búsqueda.' : 'Todavía no hay write-ups publicados. Las próximas máquinas aparecerán aquí.'}
   </p>
   <p class="archive-results" data-search-status role="status" aria-live="polite" aria-atomic="true"></p>
-  <p class="archive-note">Un espacio para entender el proceso, más allá de la solución.</p>
 </section>
 
 <script>

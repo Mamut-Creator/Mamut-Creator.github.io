@@ -43,7 +43,7 @@ a:focus-visible,button:focus-visible,input:focus-visible {
 .machine-card:hover,.machine-card:focus-within {
   border-color:var(--accent-border)
 }
-.slider-controls button:not(:disabled):hover,.copy-code:hover,.image-viewer button:hover:not(:disabled),.motion-toggle:hover {
+.slider-controls button:not(:disabled):hover,.copy-code:hover,.image-viewer button:hover:not(:disabled) {
   color:var(--accent);
   border-color:var(--accent-border)
 }
@@ -112,7 +112,7 @@ a:focus-visible,button:focus-visible,input:focus-visible {
   box-shadow:0 0 0 1px #61ddff50
 }
 @media(hover:none) {
-  .copy-code:active,.slider-controls button:not(:disabled):active,.motion-toggle:active,.explore:active {
+  .copy-code:active,.slider-controls button:not(:disabled):active,.explore:active {
     color:var(--accent);
     border-color:var(--accent-border)
   }

@@ -32,7 +32,7 @@ Escribe bloques con tres acentos graves seguidos del lenguaje (`bash`, `python`,
 
 Usa `status: resuelta` para incluir una máquina real en el carrusel, navegable con flechas, teclado y desplazamiento táctil. No tiene avance automático. Para nuevas entradas usa `templates/maquina/`. El archivo muestra un estado vacío cuando no hay contenido real. No se muestran estadísticas inventadas.
 
-Los logos de las tarjetas reciben un reflejo verde de 700 ms al entrar al menos un 65 % en pantalla, también al deslizar horizontalmente el carrusel en móvil. Se ejecuta una vez por tarjeta y visita, espera a que cargue la imagen y se cancela al pausar animaciones u ocultar la pestaña. Respeta el movimiento reducido. La colección tiene el enlace directo `/#coleccion`; recarga la página para volver a ver el reflejo.
+Los logos de las tarjetas reciben un reflejo verde de 700 ms al entrar al menos un 65 % en pantalla, también al deslizar horizontalmente el carrusel en móvil. Se ejecuta una vez por tarjeta y visita, espera a que cargue la imagen y respeta el movimiento reducido del sistema y la visibilidad de la pestaña. El carrusel tiene el enlace directo `/#coleccion`; recarga la página para volver a ver el reflejo.
 
 ## Imágenes y comandos
 
@@ -42,7 +42,7 @@ Para destacar líneas, añade los números al lenguaje del bloque, por ejemplo `
 
 Prueba del parser de líneas: `node --test tests/line-highlight.test.mjs` desde esta carpeta. Los archivos de `dist/` y `outputs/` se generan, no se versionan.
 
-Spotlight es el componente oficial de Aceternity, renderizado por React en el servidor. El diseño respeta movimiento reducido. Puedes iniciar el sitio tanto desde esta carpeta como desde la carpeta principal: `npm install` y `npm run dev`. Si PowerShell bloquea `npm.ps1`, usa `npm.cmd install` y `npm.cmd run dev`.
+La portada usa una retícula en perspectiva y un halo que se animan con CSS en `src/styles/hero.css`. Puedes iniciar el sitio con `npm install` y `npm run dev` desde la raíz del repositorio o la carpeta contenedora. Si PowerShell bloquea `npm.ps1`, usa `npm.cmd install` y `npm.cmd run dev`.
 
 ## Tipografías y movimiento
 
@@ -50,13 +50,13 @@ Las fuentes se sirven localmente desde `public/fonts/`. Oxanium se usa en la mar
 
 El título usa `Typewriter.astro` y la animación se controla en `PageMotion.astro`, junto con las apariciones al desplazarse. El contenido sigue visible sin JavaScript. Si el visitante pide movimiento reducido, se muestra el texto completo y se desactivan las animaciones.
 
-El fondo compartido (`src/components/CodeRain.astro`) utiliza cascadas verticales independientes inspiradas en rutas y estados de ffuf. Las columnas forman grupos irregulares, con distintas longitudes, opacidades, velocidades (5–11 segundos) y desfases. La máscara concentra el contraste en los bordes y deja las columnas centrales muy tenues (13 % de máscara en escritorio y 7 % en el centro móvil). Se muestra también en los write-ups; en móvil se reduce la cantidad de columnas. Respeta el movimiento reducido, la pausa manual y la visibilidad de la pestaña.
+El fondo compartido (`src/components/CodeRain.astro`) utiliza cascadas verticales independientes inspiradas en rutas y estados de ffuf. Las columnas forman grupos irregulares, con distintas longitudes, opacidades, velocidades (5–11 segundos) y desfases. La máscara concentra el contraste en los bordes. La cascada aparece también en los write-ups y tiene menos columnas en móvil.
 
 ## Móvil y Safari
 
 `src/styles/responsive.css` concentra los ajustes para pantallas pequeñas: tipografía, áreas táctiles, comandos con desplazamiento propio y visor centrado. La luz decorativa queda recortada en su contenedor para que no ensanche la página. El efecto de escritura revela caracteres sin depender de Web Animations; las entradas de contenido usan transiciones CSS y se restablecen al volver desde la caché de navegación.
 
-Las máscaras del fondo incluyen el prefijo de WebKit. Por defecto se respeta el movimiento reducido del sistema. El botón del pie permite activar o pausar las animaciones explícitamente y recuerda esa elección en el navegador. Las animaciones de entrada esperan a que la página esté visible y no quedan bloqueadas si la carga de las fuentes se retrasa. Las comprobaciones de tamaño en el navegador de escritorio no sustituyen la prueba en un dispositivo iOS real.
+Las máscaras del fondo incluyen el prefijo de WebKit. Las animaciones de entrada esperan a que la página esté visible y pueden arrancar aunque se retrase la carga de las fuentes. Las comprobaciones de tamaño en el navegador de escritorio no sustituyen la prueba en un dispositivo iOS real.
 
 La luz se coloca en una capa del ancho de la pantalla con desvanecido vertical. Su contenedor no depende del tamaño del título ni de la caja de la cabecera, para evitar bordes rectangulares visibles.
 
@@ -66,7 +66,7 @@ La luz se coloca en una capa del ancho de la pantalla con desvanecido vertical. 
 
 `ReadingProgress.astro` muestra una barra fija de 3 px solo en los artículos. Calcula el progreso desde el inicio del contenido hasta que su final alcanza la ventana, limita el resultado entre 0 y 100 y lo recalcula al cambiar el tamaño del artículo (incluidas las imágenes de carga diferida). Funciona independientemente de las animaciones decorativas.
 
-Las animaciones están activas por defecto en escritorio y móvil, salvo movimiento reducido del sistema o una pausa guardada por el visitante. No hay bloqueo por ancho de pantalla. Las cascadas se muestran en todas las páginas, incluidos los write-ups, y cada columna tiene su propia velocidad y desfase. El botón del pie conserva su función de pausar y activar.
+Las animaciones se activan por defecto en escritorio y móvil según la preferencia de movimiento del sistema. Con movimiento reducido, la cascada y la retícula quedan estáticas. La cascada se detiene mientras la pestaña está oculta.
 
 El campo opcional `icon: images/logo.png` permite usar el logo limpio junto al título (84 px en escritorio, 64 px en móvil), separado de `cover`. Las tarjetas muestran el icono centrado sobre una retícula azul con un reflejo verde tenue; el archivo muestra solo el icono circular, sin panel. Si no se define `icon`, esas vistas usan un símbolo del sistema operativo. No hace falta repetir el logo dentro del artículo. Para una portada horizontal dentro del Markdown usa `![Portada de la máquina](./images/portada.webp "portada")`: queda centrada, con un ancho máximo de 400 px, sin afectar al tamaño de las capturas.
 

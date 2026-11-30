@@ -43,12 +43,9 @@ test('copy button copies the code without terminal labels', async ({ page, conte
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(code);
 });
 
-test('motion choice persists and governs carousel scrolling', async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: 'no-preference' });
+test('carousel scrolling follows the system motion preference', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('./');
-  await page.getByRole('button', { name: 'Pausar animaciones' }).click();
-  await page.reload();
-  await expect(page.locator('html')).toHaveAttribute('data-motion', 'off');
   // Widen the track contents to exercise the next
   // control without adding invented articles to the production collection.
   await page.locator('.machine-track').evaluate(track => {
@@ -61,7 +58,7 @@ test('motion choice persists and governs carousel scrolling', async ({ page }) =
   await page.locator('.machine-track').focus();
   await page.keyboard.press('ArrowRight');
   await expect(page.locator('.machine-track')).toHaveAttribute('data-scroll-behavior', 'instant');
-  await page.getByRole('button', { name: 'Activar animaciones' }).click();
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.locator('.machine-track').focus();
   await page.keyboard.press('ArrowRight');
   await expect(page.locator('.machine-track')).toHaveAttribute('data-scroll-behavior', 'smooth');
@@ -103,13 +100,14 @@ test('screenshots reserve their aspect ratio before images load', async ({ page 
   }
 });
 
-test('system reduced motion is respected and an explicit choice can override it', async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: 'reduce' });
+test('portfolio animation runs by default and respects reduced motion', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.goto('./');
-  await expect(page.locator('html')).toHaveAttribute('data-motion', 'off');
-  await expect(page.locator('.terminal-feed').first()).toHaveCSS('animation-name', 'none');
-  await page.getByRole('button', { name: 'Activar animaciones' }).click();
-  await expect(page.locator('html')).toHaveAttribute('data-motion', 'on');
+  await expect(page.getByRole('heading', { level: 1, name: 'Jorge Romero' })).toBeVisible();
+  await expect(page.getByRole('button', { name: /animaciones/i })).toHaveCount(0);
   await expect(page.locator('.terminal-feed').first()).not.toHaveCSS('animation-name', 'none');
   await expect(page.locator('.terminal-feed').first()).toHaveCSS('animation-play-state', 'running');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect(page.locator('.terminal-feed').first()).toHaveCSS('animation-name', 'none');
+  await expect.poll(() => page.locator('.hero-backdrop').evaluate(backdrop => getComputedStyle(backdrop, '::after').animationName)).toBe('none');
 });

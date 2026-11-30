@@ -12,8 +12,6 @@ import '../styles/hero.css';
 import CodeRain from '../components/CodeRain.astro';
 import PageMotion from '../components/PageMotion.astro';
 import ClientActions from '../components/ClientActions.astro';
-import MotionToggle from '../components/MotionToggle.astro';
-import { Spotlight } from '../components/ui/spotlight';
 import { site } from '../lib/site';
 interface Props {
   title?: string;
@@ -23,13 +21,13 @@ interface Props {
   noindex?: boolean;
 }
 const {
-  title = `${site.author} — ${site.name}`,
+  title: pageTitle,
   description = site.description,
   image,
   article,
   noindex = false,
 } = Astro.props;
-const isHome = Astro.url.pathname === withBase('/');
+const title = pageTitle ? `${pageTitle} — ${site.author}` : `${site.author} — ${site.name}`;
 const canonical = new URL(Astro.url.pathname, Astro.site!);
 const socialImage = image ? new URL(image, Astro.site!).href : undefined;
 const structuredData = {
@@ -74,32 +72,26 @@ const structuredData = {
     {!noindex && <script is:inline type="application/ld+json" set:html={JSON.stringify(structuredData).replace(/</g, '\\u003c')} />}
     <link rel="preload" href={withBase('/fonts/MapleMono-Variable.woff2')} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={withBase('/fonts/Oxanium-Variable.ttf')} as="font" type="font/ttf" crossorigin />
-    <link rel="icon" href={withBase('/bitacora.svg')} type="image/svg+xml" />
+    <link rel="icon" href={withBase('/portafolio.svg')} type="image/svg+xml" />
     <title>{title}</title>
   </head>
   <body>
     <a class="skip-link" href="#principal">Saltar al contenido</a>
     <CodeRain />
-    {isHome && (
-      <div class="ambient-light" aria-hidden="true">
-        <Spotlight className="spotlight" fill="#366b9c" />
-      </div>
-    )}
     <header class="header shell">
       <a href={withBase('/')} class="brand">
-        <img src={withBase('/bitacora.svg')} width="40" height="40" alt="" />
-        <span>bitácora<span class="brand-owner">{site.author}</span></span>
+        <img src={withBase('/portafolio.svg')} width="40" height="40" alt="" />
+        <span>{site.author}<span class="brand-specialty">Ciberseguridad</span></span>
       </a>
       <nav aria-label="Principal">
         <a href={withBase('/#archivo')}>Write-ups</a>
-        <a href={withBase('/acerca/')}>Acerca</a>
+        <a href={withBase('/acerca/')}>Sobre mí</a>
       </nav>
     </header>
     <main id="principal" tabindex="-1"><slot /></main>
     <footer class="shell">
-      <span>{site.author} · Bitácora · {new Date().getUTCFullYear()}</span>
-      <span>Siempre aprendiendo.</span>
-      <MotionToggle />
+      <span>© {new Date().getUTCFullYear()} {site.author}</span>
+      <a href={site.github}>GitHub <span aria-hidden="true">↗</span></a>
     </footer>
     <ClientActions />
     <PageMotion />

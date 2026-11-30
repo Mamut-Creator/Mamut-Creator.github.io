@@ -1,13 +1,9 @@
 ---
-const {lines} = Astro.props as {lines:string[]};
+const { text } = Astro.props as { text: string };
 ---
 <span class="typewriter" data-typewriter>
-  <span class="sr-only">{lines.join(' ')}</span>
+  <span class="sr-only">{text}</span>
   <span aria-hidden="true">
-    {lines.map((line, index) => (
-      <span class:list={['type-line', { 'type-accent': index === 1 }]}>
-        {Array.from(line).map(char => <span class="type-char">{char}</span>)}
-      </span>
-    ))}
+    {Array.from(text).map(char => <span class="type-char">{char}</span>)}
   </span>
 </span>
