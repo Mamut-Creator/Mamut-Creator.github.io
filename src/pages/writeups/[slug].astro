@@ -7,6 +7,7 @@ import { site } from '../../lib/site';
 import ImageViewer from '../../components/ImageViewer.astro';
 import ReadingProgress from '../../components/ReadingProgress.astro';
 import ArticleIndex from '../../components/ArticleIndex.astro';
+import MachineMeta from '../../components/MachineMeta.astro';
 
 interface Props { post: Post }
 
@@ -28,7 +29,9 @@ const emblem = post.icon || post.cover;
     <a class="back" href={withBase('/#archivo')}>← Volver al archivo</a>
     <div class="article-heading">
       <p class="eyebrow">
-        {machine.platform} / {machine.os} / <span data-difficulty={machine.difficulty}>{machine.difficulty}</span>
+        <MachineMeta platform={machine.platform} os={machine.os} />
+        <span aria-hidden="true">/</span>
+        <span data-difficulty={machine.difficulty}>{machine.difficulty}</span>
       </p>
       <div class="machine-title">
         {emblem && (

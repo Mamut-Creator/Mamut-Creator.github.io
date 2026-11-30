@@ -22,7 +22,7 @@ Después de compilar, `npm run check:build` revisa enlaces y recursos locales ab
 
 Las pruebas de interacción usan Playwright: instala su navegador una vez con `npx playwright install chromium` y ejecuta `npm run test:browser`. En PowerShell también puedes usar Chrome ya instalado con `$env:PLAYWRIGHT_CHANNEL='chrome'`; elimina esa variable después con `Remove-Item Env:PLAYWRIGHT_CHANNEL`. Se prueban búsqueda, filtros, teclado, copia, visor, índice, movimiento y ancho de página en escritorio y móvil emulado. Esto no sustituye pruebas en un dispositivo real. Los resultados se guardan en `outputs/playwright/` y no se versionan. GitHub Actions instala Chromium y ejecuta ambos tamaños antes de publicar.
 
-Las fuentes tienen su propio archivo `fonts.css`. La escala tipográfica común pertenece a `typography.css`; evita añadir tamaños alternativos para esos mismos selectores en archivos anteriores, porque quedarían sobrescritos. El precargado de WindSong se limita al inicio, donde aparece en el título principal.
+Las fuentes tienen su propio archivo `fonts.css`. La escala tipográfica común pertenece a `typography.css` y la portada define su titular en `hero.css`. El layout precarga Oxanium y Maple Mono.
 
 Para añadir una máquina, ejecuta `npm run new:machine -- nombre-maquina "Título"` o copia `templates/maquina/` a `src/content/writeups/nombre/`. Cambia el frontmatter de `index.md`. El slug debe ser único, en minúsculas y sin espacios. Las dificultades son `Fácil`, `Media` y `Difícil`. Cada carpeta genera una URL propia en `/writeups/slug`. Los títulos `##` forman el índice automáticamente.
 
@@ -46,7 +46,7 @@ Spotlight es el componente oficial de Aceternity, renderizado por React en el se
 
 ## Tipografías y movimiento
 
-Las fuentes se sirven localmente desde `public/fonts/`: Maple Mono para texto e interfaz, JetBrains Mono para código y WindSong para cursiva. Sus licencias están en la misma carpeta. Las declaraciones de fuentes están en `src/styles/fonts.css`; los efectos de movimiento se definen en `src/styles/motion.css`.
+Las fuentes se sirven localmente desde `public/fonts/`. Oxanium se usa en la marca y los títulos, Maple Mono en la lectura y la interfaz, y JetBrains Mono en código y etiquetas técnicas. Sus licencias están en la misma carpeta. Las declaraciones de fuentes están en `src/styles/fonts.css` y los efectos de movimiento en `src/styles/motion.css`.
 
 El título usa `Typewriter.astro` y la animación se controla en `PageMotion.astro`, junto con las apariciones al desplazarse. El contenido sigue visible sin JavaScript. Si el visitante pide movimiento reducido, se muestra el texto completo y se desactivan las animaciones.
 
@@ -62,13 +62,13 @@ La luz se coloca en una capa del ancho de la pantalla con desvanecido vertical. 
 
 ## Lectura de artículos largos
 
-`accents.css` define el acento verde lima compartido por enlaces, controles, índice activo y cabeceras de terminal. Las dificultades mantienen texto además de color: Fácil en verde, Media en ámbar y Difícil en coral. Los párrafos siguen alineados a la izquierda.
+`accents.css` define el cian compartido por enlaces, controles, índice activo y cabeceras de terminal. El verde lima se usa en detalles de la portada y en la dificultad Fácil. Media se muestra en ámbar y Difícil en coral. Las dificultades conservan su etiqueta de texto.
 
 `ReadingProgress.astro` muestra una barra fija de 3 px solo en los artículos. Calcula el progreso desde el inicio del contenido hasta que su final alcanza la ventana, limita el resultado entre 0 y 100 y lo recalcula al cambiar el tamaño del artículo (incluidas las imágenes de carga diferida). Funciona independientemente de las animaciones decorativas.
 
 Las animaciones están activas por defecto en escritorio y móvil, salvo movimiento reducido del sistema o una pausa guardada por el visitante. No hay bloqueo por ancho de pantalla. Las cascadas se muestran en todas las páginas, incluidos los write-ups, y cada columna tiene su propia velocidad y desfase. El botón del pie conserva su función de pausar y activar.
 
-El campo opcional `icon: images/logo.png` permite usar el logo limpio junto al título (84 px en escritorio, 64 px en móvil), separado de `cover`. Las tarjetas muestran el icono centrado sobre un degradado metálico gris azulado con un reflejo verde tenue; el archivo muestra solo el icono circular, sin panel. Si no se define `icon`, esas vistas usan un símbolo del sistema operativo. No hace falta repetir el logo dentro del artículo. Para una portada horizontal dentro del Markdown usa `![Portada de la máquina](./images/portada.webp "portada")`: queda centrada, con un ancho máximo de 400 px, sin afectar al tamaño de las capturas.
+El campo opcional `icon: images/logo.png` permite usar el logo limpio junto al título (84 px en escritorio, 64 px en móvil), separado de `cover`. Las tarjetas muestran el icono centrado sobre una retícula azul con un reflejo verde tenue; el archivo muestra solo el icono circular, sin panel. Si no se define `icon`, esas vistas usan un símbolo del sistema operativo. No hace falta repetir el logo dentro del artículo. Para una portada horizontal dentro del Markdown usa `![Portada de la máquina](./images/portada.webp "portada")`: queda centrada, con un ancho máximo de 400 px, sin afectar al tamaño de las capturas.
 
 `ArticleIndex.astro` marca la sección actual con `aria-current="location"` y actualiza el fragmento de la URL al desplazarse mediante `history.replaceState`, conservando los parámetros de consulta y sin llenar el historial. Los enlaces del índice mantienen el salto nativo a sus encabezados.
 

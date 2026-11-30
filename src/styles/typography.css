@@ -8,14 +8,14 @@
   --text-reading:19px;
   --text-code:16px;
 }
+h1,h2,h3 {
+  font-family:Oxanium,'Maple Mono',monospace;
+}
 body {
   font-size:var(--text-body)
 }
 .header nav,.header nav a {
   font-size:var(--text-small)
-}
-.brand .brand-owner {
-  font-size:11px
 }
 .eyebrow,.hero .eyebrow,.solved-heading .eyebrow,.archive-top .eyebrow,.article-heading .eyebrow {
   font-size:var(--text-label);
@@ -34,7 +34,7 @@ body {
 .solved-heading h2,.archive-top h2,.prose h2 {
   font-size:var(--text-section);
   line-height:1.35;
-  letter-spacing:-.04em
+  letter-spacing:-.02em
 }
 .explore,.hero .explore,.back,.platform-link,.search input,.filter-bar button {
   font-size:var(--text-small)
@@ -86,7 +86,14 @@ body {
   font-size:52px
 }
 .article-heading h1 {
-  font-size:56px
+  font-size:56px;
+  letter-spacing:-.025em
+}
+.article-heading .eyebrow {
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:8px
 }
 .article-heading .lead {
   font-size:18px
@@ -115,16 +122,17 @@ body {
 .image-expand-link,.viewer-caption,.viewer-position,.image-viewer button {
   font-size:var(--text-small)
 }
-/* Metallic slate panel with a restrained green reflection. The source logo
-   stays separate from its background and is never cropped into a banner. */
 .machine-cover {
   --emblem-size:136px;
   display:grid;
   place-items:center;
   height:210px;
-  background:radial-gradient(ellipse at 50% 0%,#9fca6540,transparent 65%),
- linear-gradient(125deg,#101c29 0%,#293c4c 28%,#3e505d 45%,#223240 60%,#101c29 100%);
-  box-shadow:inset 0 1px 0 #d8e4ee24,inset 0 -1px 0 #0006;
+  background:radial-gradient(ellipse at 50% 45%,#4d96e040,transparent 72%),
+    linear-gradient(#80b9ff17 1px,transparent 1px),
+    linear-gradient(90deg,#80b9ff17 1px,transparent 1px),
+    #0c192a;
+  background-size:auto,22px 22px,22px 22px,auto;
+  box-shadow:inset 0 -1px 0 #335575;
 }
 .machine-cover .machine-emblem {
   width:var(--emblem-size);
@@ -135,7 +143,7 @@ body {
 }
 .machine-emblem-fallback {
   font-size:64px;
-  color:#b5cc92
+  color:#a5c9e1
 }
 .cover-caption {
   font-size:12px;
@@ -157,9 +165,6 @@ body {
   }
   .header nav {
     gap:4px
-  }
-  .hero .eyebrow {
-    font-size:10px
   }
   .search {
     width:100%

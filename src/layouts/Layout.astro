@@ -4,11 +4,11 @@ import '../styles/fonts.css';
 import '../styles/global.css';
 import '../styles/machines.css';
 import '../styles/motion.css';
-import '../styles/hero.css';
 import '../styles/reader.css';
 import '../styles/responsive.css';
 import '../styles/typography.css';
 import '../styles/accents.css';
+import '../styles/hero.css';
 import CodeRain from '../components/CodeRain.astro';
 import PageMotion from '../components/PageMotion.astro';
 import ClientActions from '../components/ClientActions.astro';
@@ -73,7 +73,8 @@ const structuredData = {
     {article?.updatedAt && <meta property="article:modified_time" content={article.updatedAt} />}
     {!noindex && <script is:inline type="application/ld+json" set:html={JSON.stringify(structuredData).replace(/</g, '\\u003c')} />}
     <link rel="preload" href={withBase('/fonts/MapleMono-Variable.woff2')} as="font" type="font/woff2" crossorigin />
-    {isHome && <link rel="preload" href={withBase('/fonts/WindSong-Regular.ttf')} as="font" type="font/ttf" crossorigin />}
+    <link rel="preload" href={withBase('/fonts/Oxanium-Variable.ttf')} as="font" type="font/ttf" crossorigin />
+    <link rel="icon" href={withBase('/bitacora.svg')} type="image/svg+xml" />
     <title>{title}</title>
   </head>
   <body>
@@ -81,11 +82,14 @@ const structuredData = {
     <CodeRain />
     {isHome && (
       <div class="ambient-light" aria-hidden="true">
-        <Spotlight className="spotlight" fill="#b4b9d6" />
+        <Spotlight className="spotlight" fill="#366b9c" />
       </div>
     )}
     <header class="header shell">
-      <a href={withBase('/')} class="brand">bitácora<span class="brand-owner">{site.author}</span></a>
+      <a href={withBase('/')} class="brand">
+        <img src={withBase('/bitacora.svg')} width="40" height="40" alt="" />
+        <span>bitácora<span class="brand-owner">{site.author}</span></span>
+      </a>
       <nav aria-label="Principal">
         <a href={withBase('/#archivo')}>Write-ups</a>
         <a href={withBase('/acerca/')}>Acerca</a>

@@ -1,54 +1,14 @@
 :root {
   font-family:'Maple Mono',monospace
 }
-h1,h2,h3 {
-  font-family:'Maple Mono',monospace
-}
 .eyebrow,kbd,code,pre,.terminal-label,.copy-code,.code-terminal figcaption,.prose .code-terminal pre {
   font-family:'JetBrains Mono',monospace
 }
 .prose pre {
   font-variant-ligatures:none
 }
-.brand {
-  font-family:'WindSong',cursive;
-  font-size:29px;
-  font-weight:400;
-  letter-spacing:0
-}
-.brand>span {
-  font-family:'Maple Mono',monospace;
-  font-size:13px
-}
 .header {
   height:78px
-}
-.hero {
-  min-height:0;
-  padding:48px 0 58px
-}
-.hero-content {
-  max-width:900px
-}
-.hero h1 {
-  font-size:clamp(33px,4.4vw,51px);
-  line-height:1.2;
-  letter-spacing:-.06em;
-  margin-bottom:22px
-}
-.hero .eyebrow {
-  margin-bottom:19px
-}
-.type-line {
-  display:block
-}
-.type-line.handwritten {
-  font-family:'WindSong',cursive;
-  font-size:1.55em;
-  font-weight:400;
-  letter-spacing:0;
-  line-height:1.35;
-  color:#cacada
 }
 .type-char {
   display:inline
@@ -64,14 +24,8 @@ h1,h2,h3 {
   top:12%;
   width:1px;
   height:.85em;
-  background:#bdbdd4;
+  background:currentColor;
   animation:caret-pulse .65s steps(2) infinite
-}
-.hero .lead {
-  margin-bottom:0
-}
-.hero .explore {
-  margin-top:22px
 }
 .solved {
   padding-bottom:55px
@@ -184,43 +138,12 @@ h1,h2,h3 {
     opacity:.95
   }
 }
-@media(min-width:1400px) {
-  .hero {
-    min-height:0;
-    padding-top:55px;
-    padding-bottom:64px
-  }
-}
 @media(max-width:700px) {
   .header {
     height:68px
   }
-  .brand {
-    font-size:26px
-  }
   .header nav {
     gap:18px
-  }
-  .hero {
-    min-height:0;
-    padding:34px 0 42px
-  }
-  .hero h1 {
-    font-size:clamp(25px,6.8vw,43px);
-    letter-spacing:-.065em;
-    line-height:1.25
-  }
-  .type-line.handwritten {
-    font-size:1.15em;
-    line-height:1.65;
-    white-space:nowrap
-  }
-  .hero .eyebrow {
-    letter-spacing:.1em;
-    margin-bottom:20px
-  }
-  .hero .explore {
-    margin-top:18px
   }
   .solved {
     padding-bottom:35px

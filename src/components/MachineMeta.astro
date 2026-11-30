@@ -1,0 +1,39 @@
+---
+import HackTheBox from '../assets/icons/hackthebox.svg';
+import Linux from '../assets/icons/linux.svg';
+
+interface Props { platform: string; os: string }
+const { platform, os } = Astro.props;
+---
+
+<span class="machine-meta">
+  <span class="machine-meta-item">
+    {platform === 'Hack The Box' && <HackTheBox class="platform-mark" aria-hidden="true" />}
+    {platform}
+  </span>
+  <span class="machine-meta-divider" aria-hidden="true">·</span>
+  <span class="machine-meta-item">
+    {os === 'Linux' && <Linux aria-hidden="true" />}
+    {os}
+  </span>
+</span>
+
+<style>
+  .machine-meta, .machine-meta-item {
+    display:inline-flex;
+    align-items:center;
+    gap:.4em;
+  }
+  .machine-meta {
+    flex-wrap:wrap;
+    gap:.2em .55em;
+  }
+  .machine-meta svg {
+    flex:none;
+    width:1em;
+    height:1em;
+    fill:currentColor;
+  }
+  .platform-mark { color:#9fef00; }
+  .machine-meta-divider { color:#82938e; }
+</style>

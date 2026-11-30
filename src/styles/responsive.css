@@ -147,7 +147,8 @@ html[data-motion="off"] .type-char {
   color:#aaaabb
 }
 .article-author {
-  color:#aaaabb
+  color:#aaaabb;
+  margin:17px 0 0
 }
 .article .machine-title img {
   width:84px;
@@ -213,13 +214,6 @@ html[data-motion="off"] .type-char {
     gap:14px;
     padding-block:16px
   }
-  .brand {
-    font-size:31px;
-    flex:none
-  }
-  .brand .brand-owner {
-    letter-spacing:.03em
-  }
   .header nav {
     gap:8px;
     align-self:center
@@ -230,34 +224,6 @@ html[data-motion="off"] .type-char {
     min-height:44px;
     padding-inline:6px;
     white-space:nowrap
-  }
-  .hero {
-    min-height:0;
-    padding-block:28px 42px
-  }
-  .hero-content {
-    max-width:100%
-  }
-  .hero h1 {
-    font-size:clamp(23px,6.4vw,40px);
-    line-height:1.35;
-    letter-spacing:-.06em;
-    margin-bottom:22px
-  }
-  .hero .type-line.handwritten {
-    font-size:clamp(28px,9vw,60px);
-    line-height:1.55;
-    letter-spacing:0;
-    white-space:nowrap
-  }
-  .hero .eyebrow {
-    letter-spacing:.08em;
-    margin-bottom:18px
-  }
-  .hero .explore {
-    min-height:44px;
-    margin-top:20px;
-    gap:24px
   }
   .ambient-light {
     height:740px
@@ -510,20 +476,11 @@ html[data-motion="off"] .type-char {
   .header {
     gap:8px
   }
-  .brand {
-    font-size:28px
-  }
   .header nav {
     gap:2px
   }
   .header nav a {
     padding-inline:4px
-  }
-  .hero .lead br {
-    display:none
-  }
-  .hero .type-line.handwritten {
-    font-size:8.8vw
   }
   .viewer-toolbar>div {
     gap:4px

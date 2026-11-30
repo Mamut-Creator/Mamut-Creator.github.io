@@ -1,5 +1,6 @@
 ---
 import { withBase } from '../lib/paths.mjs';
+import MachineMeta from './MachineMeta.astro';
 import type { Post } from '../lib/posts';
 
 interface Props { posts: Post[] }
@@ -14,7 +15,9 @@ const difficulties = ['Todas', 'Fácil', 'Media', 'Difícil'];
       <h2>Write-ups</h2>
     </div>
     <label class="search" hidden={posts.length === 0}>
-      <span aria-hidden="true">⌕</span>
+      <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+        <circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 4 4" />
+      </svg>
       <input id="search" type="search" placeholder="Buscar una máquina…" aria-label="Buscar una máquina" aria-controls="machine-entries" />
       <kbd>/</kbd>
     </label>
@@ -38,7 +41,7 @@ const difficulties = ['Todas', 'Fácil', 'Media', 'Difícil'];
           </span>
           <div>
             <h3>{machine.title}</h3>
-            <p>{machine.platform}<span> / </span>{machine.os}</p>
+            <p><MachineMeta platform={machine.platform} os={machine.os} /></p>
           </div>
         </div>
         <span class="entry-summary">{machine.summary}</span>
