@@ -54,15 +54,6 @@ a:focus-visible,button:focus-visible,input:focus-visible {
   position:relative;
   z-index:2
 }
-.brand {
-  font-size:14px;
-  font-weight:550;
-  letter-spacing:-.3px
-}
-.brand>span {
-  color:#55555e;
-  margin:0 7px
-}
 .header nav {
   display:flex;
   gap:30px;
@@ -70,11 +61,6 @@ a:focus-visible,button:focus-visible,input:focus-visible {
 }
 .header nav a:hover {
   color:#eee
-}
-.hero {
-  position:relative;
-  min-height:570px;
-  padding:112px 0 95px
 }
 .spotlight {
   z-index:-1;
@@ -85,9 +71,6 @@ a:focus-visible,button:focus-visible,input:focus-visible {
   height:800px!important;
   opacity:.55;
   overflow:visible
-}
-.hero-content {
-  position:relative
 }
 .eyebrow {
   font-family:ui-monospace,Consolas,monospace;
@@ -250,10 +233,6 @@ h2 {
   color:#777783;
   margin:0
 }
-.entry p>span {
-  color:#393943;
-  margin:0 4px
-}
 .entry-summary {
   color:#80808c
 }
@@ -384,12 +363,6 @@ footer {
 .about .explore {
   margin-top:20px
 }
-@media(min-width:1400px) {
-  .hero {
-    min-height:620px;
-    padding-top:135px
-  }
-}
 @media(max-width:700px) {
   .shell {
     width:calc(100% - 40px)
@@ -400,18 +373,10 @@ footer {
   .header nav {
     gap:20px
   }
-  .hero {
-    min-height:490px;
-    padding-top:95px;
-    padding-bottom:80px
-  }
   .spotlight {
     left:-300px;
     top:-240px;
     max-width:200vw!important
-  }
-  .hero h1 {
-    font-size:43px
   }
   .archive-top {
     gap:20px

@@ -1,5 +1,6 @@
 ---
 import { withBase } from '../lib/paths.mjs';
+import MachineMeta from './MachineMeta.astro';
 import type { Post } from '../lib/posts';
 
 interface Props { posts: Post[] }
@@ -30,7 +31,7 @@ const solved = posts.filter(post => post.frontmatter.status === 'resuelta');
           <div class="card-info">
             <a href={withBase(`/writeups/${machine.slug}/`)}><h3>{machine.title}</h3></a>
             <span data-difficulty={machine.difficulty}>{machine.difficulty}</span>
-            <p>{machine.platform} · {machine.os}{machine.demo && ' · Ejemplo'}</p>
+            <p><MachineMeta platform={machine.platform} os={machine.os} />{machine.demo && ' · Ejemplo'}</p>
             {machine.machineUrl && (
               <a class="platform-link" href={machine.machineUrl} target="_blank" rel="noopener noreferrer">Ir a la máquina ↗</a>
             )}

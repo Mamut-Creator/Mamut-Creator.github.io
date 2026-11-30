@@ -17,9 +17,9 @@
   font-style:normal;
   font-display:swap
 }@font-face {
-  font-family:'WindSong';
-  src:url('/fonts/WindSong-Regular.ttf') format('truetype');
-  font-weight:400;
+  font-family:Oxanium;
+  src:url('/fonts/Oxanium-Variable.ttf') format('truetype');
+  font-weight:200 800;
   font-style:normal;
   font-display:swap
 }

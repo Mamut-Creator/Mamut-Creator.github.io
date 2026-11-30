@@ -4,6 +4,7 @@ import Typewriter from '../components/Typewriter.astro';
 import MachineSlider from '../components/MachineSlider.astro';
 import MachineArchive from '../components/MachineArchive.astro';
 import { posts } from '../lib/posts';
+import processor from '../assets/hero-processor.svg?url';
 ---
 
 <Layout>
@@ -11,9 +12,10 @@ import { posts } from '../lib/posts';
     <div class="hero-content">
       <p class="eyebrow">SEGURIDAD · NOTAS DE CAMPO</p>
       <h1><Typewriter lines={['El camino también', 'merece documentarse.']} /></h1>
-      <p class="lead">Notas de campo sobre ciberseguridad.<br />Mi proceso, una entrada a la vez.</p>
+      <p class="lead">Así resuelvo máquinas de ciberseguridad, paso a paso.</p>
       <a class="explore" href="#archivo">Explorar el archivo <span aria-hidden="true">↓</span></a>
     </div>
+    <img class="hero-processor" src={processor} alt="" width="420" height="310" />
   </section>
   <MachineSlider posts={posts} />
   <MachineArchive posts={posts} />
