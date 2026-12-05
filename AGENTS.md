@@ -109,6 +109,7 @@ No subas `dist/`, `node_modules/`, `.astro/`, `outputs/`, archivos `.env` ni con
 
 ## Referencias
 
+- [Guía detallada para escribir y publicar write-ups](docs/escribir-writeups.md)
 - [Desarrollo, contenido y componentes](docs/desarrollo.md)
 - [Mantenimiento y GitHub Pages](docs/mantenimiento.md)
 - [Plantilla de máquina](templates/maquina/index.md)

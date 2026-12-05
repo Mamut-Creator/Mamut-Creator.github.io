@@ -13,6 +13,8 @@ El destino de publicación es GitHub Pages. No se utiliza la configuración de a
 
 ## Añadir una máquina
 
+Para redactar el Markdown, preparar las capturas y revisar qué archivos entran en el commit, consulta la [guía de escritura de write-ups](escribir-writeups.md).
+
 Desde la carpeta del repositorio:
 
 ```powershell

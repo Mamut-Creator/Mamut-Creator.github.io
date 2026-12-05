@@ -142,29 +142,25 @@
   height:var(--emblem-size);
   border-radius:50%;
   overflow:hidden;
-  isolation:isolate;
 }
 .machine-emblem-frame::after {
   content:'';
   position:absolute;
-  top:-20%;
-  bottom:-20%;
-  left:-70%;
-  width:55%;
+  inset:0;
   pointer-events:none;
-  background:linear-gradient(90deg,transparent,#b0d96a40 30%,#edffcfb3 50%,#b0d96a40 70%,transparent);
-  transform:skewX(-20deg);
+  border-radius:inherit;
+  clip-path:circle(50%);
+  background:linear-gradient(108deg,transparent 40%,#b0d96a40 46%,#edffcfb3 50%,#b0d96a40 54%,transparent 60%) 100% 50% / 260% 100% no-repeat;
   opacity:0;
-  mix-blend-mode:screen;
 }
 .machine-emblem-frame.is-scanning::after {
   animation:logo-scan 700ms ease-out both;
 }
 @keyframes logo-scan {
-  0% { transform:translateX(0) skewX(-20deg); opacity:0; }
+  0% { background-position:100% 50%; opacity:0; }
   15% { opacity:.85; }
   80% { opacity:.65; }
-  100% { transform:translateX(380%) skewX(-20deg); opacity:0; }
+  100% { background-position:0% 50%; opacity:0; }
 }
 .platform-link {
   color:#aaaabb;
